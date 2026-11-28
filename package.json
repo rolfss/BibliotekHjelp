@@ -1,0 +1,23 @@
+{
+  "name": "bibliotekhjelp",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/preview.mjs",
+    "test": "node --test tests/*.test.*"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.0",
+    "miniflare": "4.20260515.0"
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "overrides": {
+    "miniflare": {
+      "sharp": "0.35.4"
+    }
+  }
+}

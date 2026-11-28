@@ -1,0 +1,1186 @@
+{
+  "libraries": [
+    {
+      "id": "asker",
+      "name": "Askerbibliotekene",
+      "website": "https://askerbibliotekene.no/",
+      "contactUrl": "https://asker.bib.no/cgi-bin/m2?mode=kontaktdetaljer",
+      "hours": "Tidene varierer mellom avdelingene. Se dagens åpningstider og eventuelle avvik hos Askerbibliotekene.",
+      "phone": "66 90 96 56",
+      "hoursUrl": "https://asker.bib.no/cgi-bin/m2?mode=kontaktdetaljer",
+      "categories": [
+        {
+          "id": "lanekort",
+          "title": "Lånekort og lån",
+          "description": "Skaff lånekort, forny lån og reserver bøker.",
+          "position": 2
+        },
+        {
+          "id": "apper",
+          "title": "Apper og e-bøker",
+          "description": "Finn digitale bøker, lydbøker og lånekortet på mobilen.",
+          "position": 3
+        },
+        {
+          "id": "merapent",
+          "title": "Meråpent bibliotek",
+          "description": "Bruk biblioteket utenom betjent åpningstid.",
+          "position": 4
+        },
+        {
+          "id": "besok",
+          "title": "Besøk biblioteket",
+          "description": "Finn åpningstider, kontaktinformasjon og lokale tilbud.",
+          "position": 5
+        }
+      ],
+      "guides": [
+        {
+          "id": "skaff-lanekort",
+          "title": "Hvordan får jeg lånekort?",
+          "answer": "Begynn med «Bli låner» i Askerbibliotekenes katalog. Kort som er registrert på nett, aktiveres på biblioteket.",
+          "category": "lanekort",
+          "steps": [
+            {
+              "title": "Åpne katalogen",
+              "text": "Gå til asker.bib.no og velg «Bli låner». Har du et kort fra før, prøv «Logg inn» først."
+            },
+            {
+              "title": "Fyll ut skjemaet",
+              "text": "Følg registreringen hos biblioteket. Du skal oppgi personopplysninger der, aldri i BibliotekHjelp."
+            },
+            {
+              "title": "Besøk biblioteket",
+              "text": "Ta med legitimasjon for å aktivere kortet. Personer under 16 år trenger ifølge lånereglene ikke å vise legitimasjon."
+            }
+          ],
+          "media": [],
+          "sourceUrl": "https://asker.bib.no/filarkiv/laaneregler2.txt",
+          "sourceTitle": "Askerbibliotekenes låneregler",
+          "reviewed": false,
+          "keywords": [
+            "lånekort",
+            "bli låner",
+            "nytt kort",
+            "registrere",
+            "library card"
+          ],
+          "sourceCheckedAt": "2026-11-28"
+        },
+        {
+          "id": "forny-lan",
+          "title": "Hvordan fornyer jeg et lån?",
+          "answer": "Du kan fornye lån i Askerbibliotekenes Bibliofil-katalog eller i Bibliofil-appen.",
+          "category": "lanekort",
+          "steps": [
+            {
+              "title": "Åpne Min side",
+              "text": "Logg inn på asker.bib.no, eller åpne Bibliofil og velg Askerbibliotekene."
+            },
+            {
+              "title": "Finn lånet",
+              "text": "Åpne oversikten over lån og velg boken du vil beholde lenger."
+            },
+            {
+              "title": "Sjekk ny dato",
+              "text": "Velg å fornye og kontroller innleveringsfristen. Kontakt biblioteket hvis du fortsatt ser den gamle fristen."
+            }
+          ],
+          "media": [],
+          "sourceUrl": "https://asker.bib.no/filarkiv/laaneregler2.txt",
+          "sourceTitle": "Askerbibliotekenes låneregler",
+          "reviewed": false,
+          "keywords": [
+            "fornye",
+            "forlenge",
+            "leveringsfrist",
+            "lån",
+            "renew"
+          ],
+          "sourceCheckedAt": "2026-11-28"
+        },
+        {
+          "id": "sok-i-katalogen",
+          "title": "Finn en bok som er ledig",
+          "answer": "Søk hos Askerbibliotekene. Du kan avgrense resultatene til ledige titler og biblioteket du vil besøke.",
+          "category": "lanekort",
+          "steps": [
+            {
+              "title": "Søk etter boken",
+              "text": "Åpne asker.bib.no og skriv inn en tittel eller et forfatternavn."
+            },
+            {
+              "title": "Vis ledige bøker",
+              "text": "Velg «Vis filter / sortering» og kryss av for «Vis kun ledige titler»."
+            },
+            {
+              "title": "Velg avdeling",
+              "text": "Bruk «Avgrens avdeling» for å se hva som finnes på ditt bibliotek. Åpne tittelen for mer informasjon."
+            }
+          ],
+          "media": [],
+          "sourceUrl": "https://asker.bib.no/cgi-bin/m2",
+          "sourceTitle": "Askerbibliotekenes katalog",
+          "reviewed": false,
+          "keywords": [
+            "katalog",
+            "søke",
+            "søk",
+            "bok",
+            "ledig",
+            "finne",
+            "search"
+          ],
+          "sourceCheckedAt": "2026-11-28"
+        },
+        {
+          "id": "digitalt-lanekort",
+          "title": "Finn lånekortet på mobilen",
+          "answer": "Med lånernummer og PIN-kode kan du hente frem det digitale kortet ditt i Bibliofil.",
+          "category": "apper",
+          "steps": [
+            {
+              "title": "Åpne Bibliofil",
+              "text": "Hent appen Bibliofil fra App Store eller Google Play hvis du ikke allerede har den."
+            },
+            {
+              "title": "Logg inn",
+              "text": "Velg Askerbibliotekene og bruk opplysningene som hører til lånekortet ditt."
+            },
+            {
+              "title": "Vis kortet",
+              "text": "Hent frem det digitale lånekortet når du skal bruke strekkoden."
+            }
+          ],
+          "media": [],
+          "sourceUrl": "https://asker.bib.no/filarkiv/laaneregler2.txt",
+          "sourceTitle": "Askerbibliotekenes låneregler",
+          "reviewed": false,
+          "keywords": [
+            "bibliofil",
+            "digitalt kort",
+            "mobil",
+            "strekkode",
+            "library app"
+          ],
+          "sourceCheckedAt": "2026-11-28"
+        },
+        {
+          "id": "biblio-eboker",
+          "title": "Les e-bøker og lytt til lydbøker",
+          "answer": "Fylkesbibliotekets løsning heter Biblio. Du kan bruke biblio.app i nettleseren eller Biblio-appen.",
+          "category": "apper",
+          "steps": [
+            {
+              "title": "Åpne Biblio",
+              "text": "Gå til biblio.app eller åpne Biblio på mobilen."
+            },
+            {
+              "title": "Velg riktig innlogging",
+              "text": "Har du brukt BookBites, logg inn med den gamle kontoen for å beholde lånene dine. Nye brukere registrerer seg med e-post."
+            },
+            {
+              "title": "Koble til biblioteket",
+              "text": "Følg veiledningen for å legge til bibliotek og lånekort med PIN-kode. Kontakt biblioteket hvis kortet ikke blir godkjent."
+            }
+          ],
+          "media": [],
+          "sourceUrl": "https://fylkesbiblioteketabo.no/ny-app-for-digitale-boker/",
+          "sourceTitle": "Fylkesbiblioteket i Akershus, Buskerud og Østfold – Biblio",
+          "reviewed": false,
+          "keywords": [
+            "biblio",
+            "bookbites",
+            "e-bok",
+            "lydbok",
+            "ebook",
+            "audiobook",
+            "libby"
+          ],
+          "sourceCheckedAt": "2026-11-28"
+        },
+        {
+          "id": "merapent",
+          "title": "Hvordan får jeg tilgang til meråpent?",
+          "answer": "Du trenger lånekort, PIN-kode og en signert avtale for å komme inn utenom betjent tid.",
+          "category": "merapent",
+          "steps": [
+            {
+              "title": "Sjekk vilkårene",
+              "text": "Les Askerbibliotekenes meråpentavtale. Biblioteket oppgir at du må være over 18 år."
+            },
+            {
+              "title": "Signer avtalen",
+              "text": "Signer på biblioteket eller via Mine sider i Bibliofil med ID-porten."
+            },
+            {
+              "title": "Åpne døren",
+              "text": "Ved en avdeling med meråpent bruker du ditt eget lånekort og taster PIN-koden før du går inn."
+            }
+          ],
+          "media": [],
+          "sourceUrl": "https://asker.bib.no/filarkiv/regler_for_meraapent_bibliotek_bibliofil2.html",
+          "sourceTitle": "Askerbibliotekene – meråpentavtalen",
+          "reviewed": false,
+          "keywords": [
+            "meråpent",
+            "dør",
+            "adgang",
+            "ubetjent",
+            "åpne",
+            "after hours"
+          ],
+          "sourceCheckedAt": "2026-11-28"
+        },
+        {
+          "id": "apningstider",
+          "title": "Når kan jeg besøke biblioteket?",
+          "answer": "Velg avdeling før du sjekker tiden. Skal du få hjelp i skranken, se etter betjent åpningstid.",
+          "category": "besok",
+          "steps": [
+            {
+              "title": "Finn riktig avdeling",
+              "text": "Åpne bibliotekets oversikt over kontaktdetaljer og åpningstider og finn avdelingen din."
+            },
+            {
+              "title": "Sjekk dagens tider",
+              "text": "Se forskjell på meråpent og betjent tid. Kontroller lokale avvik på askerbibliotekene.no før du reiser."
+            },
+            {
+              "title": "Kontakt Asker sentrum",
+              "text": "Asker bibliotek ligger i Strøket 15A. Telefonnummeret er 66 90 96 56."
+            }
+          ],
+          "media": [],
+          "sourceUrl": "https://asker.bib.no/cgi-bin/m2?mode=kontaktdetaljer",
+          "sourceTitle": "Askerbibliotekene – kontaktdetaljer og åpningstider",
+          "reviewed": false,
+          "keywords": [
+            "åpningstider",
+            "åpent",
+            "kontakt",
+            "adresse",
+            "telefon",
+            "opening hours",
+            "besøk"
+          ],
+          "sourceCheckedAt": "2026-11-28"
+        }
+      ]
+    },
+    {
+      "id": "baerum",
+      "name": "Bærum bibliotek",
+      "website": "https://barum.folkebibl.no/",
+      "contactUrl": "https://barum.folkebibl.no/avdelinger/",
+      "hours": "Velg avdeling i bibliotekoversikten for dagens åpningstider og midlertidige endringer.",
+      "phone": "67 50 96 00",
+      "hoursUrl": "https://barum.folkebibl.no/avdelinger/",
+      "categories": [
+        {
+          "id": "utskrift",
+          "title": "Utskrift og skanning",
+          "description": "Skriv ut, kopier eller skann et dokument.",
+          "position": 0
+        },
+        {
+          "id": "internett",
+          "title": "Internett og PC",
+          "description": "Koble deg til trådløst nett eller bruk en publikums-PC.",
+          "position": 1
+        },
+        {
+          "id": "lanekort",
+          "title": "Lånekort og lån",
+          "description": "Skaff lånekort, forny lån og reserver bøker.",
+          "position": 2
+        },
+        {
+          "id": "apper",
+          "title": "Apper og e-bøker",
+          "description": "Finn digitale bøker, lydbøker og lånekortet på mobilen.",
+          "position": 3
+        },
+        {
+          "id": "merapent",
+          "title": "Meråpent bibliotek",
+          "description": "Bruk biblioteket utenom betjent åpningstid.",
+          "position": 4
+        },
+        {
+          "id": "besok",
+          "title": "Besøk biblioteket",
+          "description": "Finn åpningstider, kontaktinformasjon og lokale tilbud.",
+          "position": 5
+        }
+      ],
+      "guides": [
+        {
+          "id": "skriv-ut-pc",
+          "title": "Hvordan skriver jeg ut fra PC?",
+          "answer": "Bruk Princh i nettleseren fra egen PC, eller skriv ut direkte fra en publikums-PC.",
+          "category": "utskrift",
+          "steps": [
+            {
+              "title": "Åpne utskrift",
+              "text": "På egen PC åpner du print.princh.com. På bibliotekets PC åpner du dokumentet og velger «Skriv ut»."
+            },
+            {
+              "title": "Velg skriver og fil",
+              "text": "På egen PC oppgir du skriverens ID og laster opp filen. For eksempel bruker Sandvika i 2. etasje 100990. Se kilden for øvrige avdelinger."
+            },
+            {
+              "title": "Kontroller og betal",
+              "text": "Velg farge og antall, sjekk forhåndsvisningen og godta vilkårene. Betal med kort eller Vipps. Skranken tar imot betaling i betjent tid."
+            },
+            {
+              "title": "Hent utskriften",
+              "text": "Etter betaling kommer arkene ut på skriveren du valgte."
+            }
+          ],
+          "media": [],
+          "sourceUrl": "https://barum.folkebibl.no/tjenester/e-bibliotek/utskrifter/",
+          "sourceTitle": "Bærum bibliotek – utskrifter",
+          "reviewed": false,
+          "keywords": [
+            "skrive ut",
+            "utskrift",
+            "printe",
+            "printer",
+            "princh",
+            "pdf",
+            "pc",
+            "print"
+          ],
+          "sourceCheckedAt": "2026-11-28"
+        },
+        {
+          "id": "skriv-ut-mobil",
+          "title": "Hvordan skriver jeg ut fra mobilen?",
+          "answer": "Del filen med Princh-appen på iPhone, iPad eller Android og velg riktig skriver.",
+          "category": "utskrift",
+          "steps": [
+            {
+              "title": "Åpne dokumentet",
+              "text": "Installer Princh fra appbutikken på enheten. Åpne filen som skal skrives ut, og del den med Princh."
+            },
+            {
+              "title": "Velg riktig skriver",
+              "text": "Oppgi ID-en for skriveren der du skal hente arkene. I Sandvika er den 100990 i 2. etasje og 100991 i 3. etasje."
+            },
+            {
+              "title": "Betal og hent",
+              "text": "Bekreft valgene på skjermen, betal og hent arkene ved skriveren. Betaling ved skranken er tilgjengelig i betjent tid."
+            }
+          ],
+          "media": [],
+          "sourceUrl": "https://barum.folkebibl.no/tjenester/e-bibliotek/utskrifter/",
+          "sourceTitle": "Bærum bibliotek – utskrifter",
+          "reviewed": false,
+          "keywords": [
+            "mobil",
+            "iphone",
+            "android",
+            "nettbrett",
+            "utskrift",
+            "princh",
+            "print"
+          ],
+          "sourceCheckedAt": "2026-11-28"
+        },
+        {
+          "id": "skann-epost",
+          "title": "Skann et dokument til e-post",
+          "answer": "Det er gratis å skanne til egen e-postadresse. Bruk kopimaskinen i betjent åpningstid.",
+          "category": "utskrift",
+          "steps": [
+            {
+              "title": "Velg skanning",
+              "text": "På maskinens startskjerm velger du «Skann» og så «Skann til e-post». Noen modeller har «E-post» på startskjermen."
+            },
+            {
+              "title": "Skriv inn adressen",
+              "text": "Fyll inn din egen e-postadresse i feltet «Til». Kontroller stavemåten."
+            },
+            {
+              "title": "Skann og hent originalen",
+              "text": "Legg dokumentet på glasset eller i arkmateren. Trykk «Skann». Ta med originalen og sjekk innboksen din."
+            }
+          ],
+          "media": [],
+          "sourceUrl": "https://bibliotekutvikling.no/content/uploads/sites/24/2026/02/Bestepraksis-des2025-Baerumbibliotek.pdf#page=35",
+          "sourceTitle": "Bærum biblioteks veiledning om skanning, side 35",
+          "reviewed": false,
+          "keywords": [
+            "skann",
+            "scanne",
+            "skanner",
+            "skanning",
+            "e-post",
+            "pdf",
+            "scan"
+          ],
+          "sourceCheckedAt": "2026-11-28"
+        },
+        {
+          "id": "kopier-dokument",
+          "title": "Ta en papirkopi",
+          "answer": "Bruk kopimaskinen i betjent tid. Du kan velge antall kopier og om du vil ha farger.",
+          "category": "utskrift",
+          "steps": [
+            {
+              "title": "Velg «Kopier»",
+              "text": "Er skjermen mørk, løft lokket for å vekke maskinen."
+            },
+            {
+              "title": "Legg inn originalen",
+              "text": "Legg dokumentet på glasset. Flere hele A4-ark kan legges i materen."
+            },
+            {
+              "title": "Start kopieringen",
+              "text": "Velg antall, farge og eventuelt tosidig kopi. Trykk «Kopier», ta med original og kopier og betal i skranken."
+            }
+          ],
+          "media": [],
+          "sourceUrl": "https://bibliotekutvikling.no/content/uploads/sites/24/2026/02/Bestepraksis-des2025-Baerumbibliotek.pdf#page=34",
+          "sourceTitle": "Bærum biblioteks veiledning om kopimaskin og skanner, side 34–35",
+          "reviewed": false,
+          "keywords": [
+            "kopi",
+            "kopiere",
+            "kopimaskin",
+            "papir",
+            "copy",
+            "fotokopi"
+          ],
+          "sourceCheckedAt": "2026-11-28"
+        },
+        {
+          "id": "tradlost-nett",
+          "title": "Hvordan kobler jeg meg til Wi-Fi?",
+          "answer": "Velg BK-Gjest og få innloggingsopplysningene på SMS. Gjestetilgangen varer i 12 timer.",
+          "category": "internett",
+          "steps": [
+            {
+              "title": "Finn gjestenettet",
+              "text": "Åpne Wi-Fi-innstillingene på telefonen eller PC-en. Velg «BK-Gjest»."
+            },
+            {
+              "title": "Be om tilgang",
+              "text": "Bruk innloggingssiden for gjester til å registrere mobilen din."
+            },
+            {
+              "title": "Logg inn",
+              "text": "Bruk opplysningene i SMS-en. Be skranken om hjelp hvis meldingen ikke kommer."
+            }
+          ],
+          "media": [],
+          "sourceUrl": "https://barum.folkebibl.no/tjenester/data-og-internett/",
+          "sourceTitle": "Bærum bibliotek – data og internett",
+          "reviewed": false,
+          "keywords": [
+            "wifi",
+            "wi-fi",
+            "nettverk",
+            "passord",
+            "trådløst",
+            "internett",
+            "wireless"
+          ],
+          "sourceCheckedAt": "2026-11-28"
+        },
+        {
+          "id": "publikums-pc",
+          "title": "Bruk en av bibliotekets PC-er",
+          "answer": "Publikums-PC-ene i Bærum krever lånernummer og PIN-kode.",
+          "category": "internett",
+          "steps": [
+            {
+              "title": "Finn frem kortet",
+              "text": "Ha lånernummeret og PIN-koden klar ved maskinen."
+            },
+            {
+              "title": "Logg inn",
+              "text": "Fyll inn opplysningene på bibliotekets PC. Hvis du har glemt kortet, kan du vise legitimasjon i skranken og be om tilgang."
+            }
+          ],
+          "media": [],
+          "sourceUrl": "https://barum.folkebibl.no/tjenester/data-og-internett/",
+          "sourceTitle": "Bærum bibliotek – data og internett",
+          "reviewed": false,
+          "keywords": [
+            "pc",
+            "datamaskin",
+            "publikums-pc",
+            "computer",
+            "logg inn"
+          ],
+          "sourceCheckedAt": "2026-11-28"
+        },
+        {
+          "id": "skaff-lanekort",
+          "title": "Hvordan får jeg lånekort?",
+          "answer": "Ta med godkjent legitimasjon til et av bibliotekene. Har du nasjonalt lånekort, kan du bruke det i Bærum.",
+          "category": "lanekort",
+          "steps": [
+            {
+              "title": "Se om du har kort fra før",
+              "text": "Finn frem et eventuelt nasjonalt lånekort fra et annet bibliotek."
+            },
+            {
+              "title": "Velg registrering",
+              "text": "Har du ikke kort, møt opp på biblioteket. Er du over 15 år kan du også starte registreringen på nett."
+            },
+            {
+              "title": "Hent kortet",
+              "text": "Vis legitimasjon og godta reglementet. Barn under 15 år må ha foresattes godkjenning."
+            }
+          ],
+          "media": [],
+          "sourceUrl": "https://barum.folkebibl.no/tjenester/laneregler/",
+          "sourceTitle": "Bærum bibliotek – lån og låneregler",
+          "reviewed": false,
+          "keywords": [
+            "lånekort",
+            "bli låner",
+            "nytt kort",
+            "library card"
+          ],
+          "sourceCheckedAt": "2026-11-28"
+        },
+        {
+          "id": "forny-lan",
+          "title": "Hvordan fornyer jeg et lån?",
+          "answer": "På Min side ser du hvilke lån du kan forlenge. Du kan ikke fornye en bok andre har bestilt.",
+          "category": "lanekort",
+          "steps": [
+            {
+              "title": "Åpne Min side",
+              "text": "Gå til «Mine sider» på biblioteksiden eller åpne Bibliofil. Logg inn med lånernummer. Bruk passordet hvis du har laget et."
+            },
+            {
+              "title": "Velg «Lånt og bestilt»",
+              "text": "Finn tittelen og trykk på knappen for å forlenge lånet."
+            },
+            {
+              "title": "Sjekk datoen",
+              "text": "Kontroller ny leveringsfrist. Hvis fornyelsen ble avvist, gjelder fortsatt den tidligere fristen."
+            }
+          ],
+          "media": [],
+          "sourceUrl": "https://barum.folkebibl.no/tjenester/laneregler/selvbetjening-bibliotekets-tjenester-pa-nett/",
+          "sourceTitle": "Bærum bibliotek – selvbetjening på nett",
+          "reviewed": false,
+          "keywords": [
+            "fornye",
+            "forlenge",
+            "lån",
+            "forfall",
+            "renew"
+          ],
+          "sourceCheckedAt": "2026-11-28"
+        },
+        {
+          "id": "automat-lanekort",
+          "title": "Bruk mobilen ved utlånsautomaten",
+          "answer": "Det digitale lånekortet i Bibliofil kan brukes i bibliotekets utlånsautomater.",
+          "category": "lanekort",
+          "steps": [
+            {
+              "title": "Vis lånekortet",
+              "text": "Åpne Bibliofil på mobilen og logg inn. Strekkoden til lånekortet vises på skjermen."
+            },
+            {
+              "title": "Registrer kortet",
+              "text": "Skann det digitale kortet ved automaten og bruk lånekortets PIN-kode når maskinen ber om den."
+            },
+            {
+              "title": "Kontroller lånene",
+              "text": "Følg instruksjonene ved automaten og se at bøkene er registrert før du går."
+            }
+          ],
+          "media": [],
+          "sourceUrl": "https://barum.folkebibl.no/tjenester/laneregler/selvbetjening-bibliotekets-tjenester-pa-nett/",
+          "sourceTitle": "Bærum bibliotek – selvbetjening på nett",
+          "reviewed": false,
+          "keywords": [
+            "automat",
+            "selvbetjening",
+            "strekkode",
+            "mobil",
+            "selvbetjeningsautomat",
+            "checkout"
+          ],
+          "sourceCheckedAt": "2026-11-28"
+        },
+        {
+          "id": "biblio-eboker",
+          "title": "Les e-bøker og lytt til lydbøker",
+          "answer": "Bruk Biblio i nettleseren eller appen. Du trenger et lånekort for å låne bøker.",
+          "category": "apper",
+          "steps": [
+            {
+              "title": "Åpne Biblio",
+              "text": "Gå til biblio.app, eller åpne Biblio fra App Store eller Google Play."
+            },
+            {
+              "title": "Koble til lånekortet",
+              "text": "Bruk din eksisterende BookBites-konto eller opprett en konto med e-post. Registrer lånernummer og PIN-kode og velg Bærum bibliotek."
+            },
+            {
+              "title": "Finn en bok",
+              "text": "Under «Søk» kan du filtrere på e-bok, lydbok og ledige bøker. En bok som er på utlån, kan reserveres."
+            }
+          ],
+          "media": [],
+          "sourceUrl": "https://barum.folkebibl.no/tjenester/digitale-tjenester/biblio/",
+          "sourceTitle": "Bærum bibliotek – Biblio",
+          "reviewed": false,
+          "keywords": [
+            "biblio",
+            "bookbites",
+            "lydbok",
+            "e-bok",
+            "lese",
+            "ebook",
+            "audiobook"
+          ],
+          "sourceCheckedAt": "2026-11-28"
+        },
+        {
+          "id": "merapent",
+          "title": "Hvordan kommer jeg inn i meråpen tid?",
+          "answer": "Signer en meråpentavtale og bruk ditt eget lånekort og PIN-kode ved døren.",
+          "category": "merapent",
+          "steps": [
+            {
+              "title": "Les avtalen",
+              "text": "Åpne bibliotekets meråpentside og sjekk aldersvilkår og om avdelingen er tilgjengelig."
+            },
+            {
+              "title": "Signer",
+              "text": "Bruk ID-porten på Mine sider eller i Bibliofil. Du kan også signere på et bibliotek i betjent tid med gyldig legitimasjon."
+            },
+            {
+              "title": "Lås deg inn",
+              "text": "Skann fysisk eller digitalt lånekort på panelet ved inngangen og tast PIN-koden."
+            }
+          ],
+          "media": [],
+          "sourceUrl": "https://barum.folkebibl.no/tjenester/merapent-bibliotek/",
+          "sourceTitle": "Bærum bibliotek – meråpent bibliotek",
+          "reviewed": false,
+          "keywords": [
+            "meråpent",
+            "dør",
+            "adgang",
+            "ubetjent",
+            "after hours"
+          ],
+          "sourceCheckedAt": "2026-11-28"
+        },
+        {
+          "id": "apningstider",
+          "title": "Finn åpningstidene for din avdeling",
+          "answer": "Bærum har flere avdelinger med ulike åpningstider. Velg bibliotek før du planlegger besøket.",
+          "category": "besok",
+          "steps": [
+            {
+              "title": "Velg bibliotek",
+              "text": "Åpne bibliotekoversikten og velg for eksempel Sandvika, Rykkinn eller Høvik."
+            },
+            {
+              "title": "Sjekk informasjonen",
+              "text": "Les dagens tider og eventuelle meldinger om stenging. Velg betjent tid hvis du trenger hjelp fra en ansatt."
+            },
+            {
+              "title": "Ring ved spørsmål",
+              "text": "Bibliotekets sentralbord har telefon 67 50 96 00."
+            }
+          ],
+          "media": [],
+          "sourceUrl": "https://barum.folkebibl.no/avdelinger/",
+          "sourceTitle": "Bærum bibliotek – bibliotekene",
+          "reviewed": false,
+          "keywords": [
+            "åpningstider",
+            "åpent",
+            "besøke",
+            "kontakt",
+            "telefon",
+            "opening hours"
+          ],
+          "sourceCheckedAt": "2026-11-28"
+        },
+        {
+          "id": "pris-utskrift",
+          "title": "Hva koster det å skrive ut?",
+          "answer": "Bærum bibliotek oppgir 4 kroner per side i svart-hvitt og 8 kroner per side i farger. Utskrift tilbys i A4-format.",
+          "category": "utskrift",
+          "steps": [
+            {
+              "title": "Tell trykte sider",
+              "text": "Et ark med trykk på begge sider regnes som to sider. Et tosidig A4-ark i svart-hvitt koster derfor 8 kroner."
+            },
+            {
+              "title": "Velg farge før du betaler",
+              "text": "Sjekk at fargevalget og antall sider er riktige. Du finner gjeldende priser i bibliotekets prisliste."
+            }
+          ],
+          "media": [],
+          "sourceUrl": "https://barum.folkebibl.no/tjenester/data-og-internett/",
+          "sourceTitle": "Bærum bibliotek – data og internett",
+          "reviewed": false,
+          "keywords": [
+            "pris",
+            "kostnad",
+            "kr",
+            "koster",
+            "betaling",
+            "utskrift",
+            "print cost"
+          ],
+          "sourceCheckedAt": "2026-11-28"
+        },
+        {
+          "id": "glemt-pin",
+          "title": "Jeg mangler PIN-kode til Biblio",
+          "answer": "PIN-koden til lånekortet brukes når du knytter kortet til Biblio. Har du glemt den, kan du endre den hos biblioteket.",
+          "category": "apper",
+          "steps": [
+            {
+              "title": "Åpne Bibliofil",
+              "text": "Logg inn på Min side i Bibliofil og opprett en PIN-kode. Kontakt biblioteket dersom du ikke kommer inn."
+            },
+            {
+              "title": "Gå tilbake til Biblio",
+              "text": "Oppgi lånernummeret og den firesifrede PIN-koden når du legger til lånekortet."
+            }
+          ],
+          "media": [],
+          "sourceUrl": "https://barum.folkebibl.no/tjenester/digitale-tjenester/biblio/",
+          "sourceTitle": "Bærum bibliotek – Biblio",
+          "reviewed": false,
+          "keywords": [
+            "glemt",
+            "pin",
+            "pinkode",
+            "biblio",
+            "passord",
+            "forgot pin"
+          ],
+          "sourceCheckedAt": "2026-11-28"
+        },
+        {
+          "id": "finn-skriver",
+          "title": "Hvilken skriver-ID skal jeg bruke?",
+          "answer": "Finn riktig avdeling før du sender dokumentet til Princh. Velg et bibliotek som er åpent.",
+          "category": "utskrift",
+          "steps": [
+            {
+              "title": "Sandvika",
+              "text": "Bruk 100990 i 2. etasje. På mobil oppgir biblioteket også 100991 i 3. etasje."
+            },
+            {
+              "title": "Rykkinn, Høvik eller Eiksmarka",
+              "text": "Velg 101595 for Rykkinn, 100921 for Høvik eller 100920 for Eiksmarka."
+            },
+            {
+              "title": "Fornebu",
+              "text": "Skriveren på Fornebu har ID 110952. Kontroller avdelingsnavnet på skjermen."
+            }
+          ],
+          "media": [],
+          "sourceUrl": "https://barum.folkebibl.no/tjenester/e-bibliotek/utskrifter/",
+          "sourceTitle": "Bærum bibliotek – utskrifter",
+          "reviewed": false,
+          "keywords": [
+            "skriver-id",
+            "printerkode",
+            "printernummer",
+            "rykkinn",
+            "eiksmarka",
+            "høvik",
+            "fornebu",
+            "sandvika",
+            "printer id"
+          ],
+          "sourceCheckedAt": "2026-11-28"
+        }
+      ]
+    },
+    {
+      "id": "drammen",
+      "name": "Drammensbibliotekene",
+      "website": "https://www.drammensbiblioteket.no/",
+      "contactUrl": "https://www.drammensbiblioteket.no/librarycontact",
+      "hours": "Velg Drammen, Fjell, Mjøndalen eller Svelvik i avdelingsoversikten. Sjekk både betjent tid og meråpent.",
+      "phone": "32 04 54 00",
+      "hoursUrl": "https://www.drammensbiblioteket.no/librarycontact",
+      "categories": [
+        {
+          "id": "utskrift",
+          "title": "Utskrift og skanning",
+          "description": "Skriv ut, kopier eller skann et dokument.",
+          "position": 0
+        },
+        {
+          "id": "lanekort",
+          "title": "Lånekort og lån",
+          "description": "Skaff lånekort, forny lån og reserver bøker.",
+          "position": 2
+        },
+        {
+          "id": "apper",
+          "title": "Apper og e-bøker",
+          "description": "Finn digitale bøker, lydbøker og lånekortet på mobilen.",
+          "position": 3
+        },
+        {
+          "id": "merapent",
+          "title": "Meråpent bibliotek",
+          "description": "Bruk biblioteket utenom betjent åpningstid.",
+          "position": 4
+        },
+        {
+          "id": "besok",
+          "title": "Besøk biblioteket",
+          "description": "Finn åpningstider, kontaktinformasjon og lokale tilbud.",
+          "position": 5
+        }
+      ],
+      "guides": [
+        {
+          "id": "skriv-ut-pc",
+          "title": "Hvordan skriver jeg ut fra PC?",
+          "answer": "Send filen i Princh og hent utskriften med en firesifret kode ved skriveren innen 24 timer.",
+          "category": "utskrift",
+          "steps": [
+            {
+              "title": "Velg skriver",
+              "text": "Gå til print.princh.com. Bruk 103859 for Drammensbiblioteket, 103860 for Fjell, 104122 for Mjøndalen eller 104701 for Svelvik."
+            },
+            {
+              "title": "Last opp filen",
+              "text": "Velg fil og utskriftsinnstillinger. Sjekk antall sider før du betaler."
+            },
+            {
+              "title": "Ta med hentekoden",
+              "text": "Etter betaling får du fire sifre. Tast dem på nettbrettet ved skriveren innen 24 timer."
+            }
+          ],
+          "media": [],
+          "sourceUrl": "https://www.drammensbiblioteket.no/utskrift",
+          "sourceTitle": "Drammensbibliotekene – utskrift",
+          "reviewed": false,
+          "keywords": [
+            "utskrift",
+            "skrive ut",
+            "printe",
+            "printer",
+            "pdf",
+            "pc",
+            "print"
+          ],
+          "sourceCheckedAt": "2026-11-28"
+        },
+        {
+          "id": "skriv-ut-mobil",
+          "title": "Hvordan skriver jeg ut fra mobilen?",
+          "answer": "Send filen til Princh. Velg skriveren med koden på plakaten og ta vare på hentekoden etter betaling.",
+          "category": "utskrift",
+          "steps": [
+            {
+              "title": "Åpne Princh på mobilen",
+              "text": "Installer Princh. På iPhone deler du filen med Princh. På Android velger du utskrift i appen og velger Princh som skriver."
+            },
+            {
+              "title": "Finn riktig skriver",
+              "text": "Skann QR-koden på skriverplakaten eller tast skriverens nummer. Sjekk antall kopier og om du vil ha tosidig utskrift."
+            },
+            {
+              "title": "Hent arkene",
+              "text": "Betal og tast den firesifrede hentekoden på nettbrettet ved skriveren. Hent utskriften innen 24 timer."
+            }
+          ],
+          "media": [],
+          "sourceUrl": "https://www.drammensbiblioteket.no/utskrift",
+          "sourceTitle": "Drammensbibliotekene – utskrift",
+          "reviewed": false,
+          "keywords": [
+            "mobil",
+            "nettbrett",
+            "android",
+            "iphone",
+            "ipad",
+            "skrive ut",
+            "princh",
+            "print"
+          ],
+          "sourceCheckedAt": "2026-11-28"
+        },
+        {
+          "id": "skanning-kopi",
+          "title": "Hva koster skanning og kopiering?",
+          "answer": "Skanning er gratis. Både kopi og utskrift koster 2 kroner per side i A4 og 4 kroner i A3, ifølge bibliotekets prisliste.",
+          "category": "utskrift",
+          "steps": [
+            {
+              "title": "Velg papirformat",
+              "text": "Prisene gjelder per trykt side. Velger du dobbeltsidig, teller hver trykte side."
+            },
+            {
+              "title": "Sjekk prisen",
+              "text": "Farge og svart-hvitt koster det samme. Kontroller gjeldende prisliste i kilden før du betaler."
+            }
+          ],
+          "media": [],
+          "sourceUrl": "https://www.drammensbiblioteket.no/utskrift",
+          "sourceTitle": "Drammensbibliotekene – utskrift",
+          "reviewed": false,
+          "keywords": [
+            "skann",
+            "kopiere",
+            "pris",
+            "gratis",
+            "kopi",
+            "scan",
+            "cost"
+          ],
+          "sourceCheckedAt": "2026-11-28"
+        },
+        {
+          "id": "skaff-lanekort",
+          "title": "Hvordan får jeg lånekort?",
+          "answer": "Møt opp med gyldig legitimasjon, eller registrer et digitalt kort som kobles til Drammensbibliotekene.",
+          "category": "lanekort",
+          "steps": [
+            {
+              "title": "Velg hvordan du vil registrere deg",
+              "text": "På biblioteket kan du vise legitimasjon og be om kort. Hvis du mangler nasjonalt lånekort, kan du også bruke bibliotekkortet.no og ID-porten."
+            },
+            {
+              "title": "Knytt det digitale kortet til Drammen",
+              "text": "Etter nettregistrering sender du lånernummeret til bibliotekets offisielle e-postadresse. Har du et nasjonalt kort fra før, kontakt biblioteket for å knytte det til Drammen."
+            },
+            {
+              "title": "Hent fysisk kort om du ønsker",
+              "text": "Ta med legitimasjon hvis du vil hente kortet. For barn under 15 år gjelder egne regler i bibliotekets veiledning."
+            }
+          ],
+          "media": [],
+          "sourceUrl": "https://www.drammensbiblioteket.no/nb/-/bli-laner",
+          "sourceTitle": "Drammensbibliotekene – bli låner",
+          "reviewed": false,
+          "keywords": [
+            "lånekort",
+            "bli låner",
+            "nytt kort",
+            "library card"
+          ],
+          "sourceCheckedAt": "2026-11-28"
+        },
+        {
+          "id": "forny-lan",
+          "title": "Hvordan fornyer jeg et lån?",
+          "answer": "Bruk «Mine lån» på bibliotekets nettside. Du kan fornye når knappen «Forny» er tilgjengelig.",
+          "category": "lanekort",
+          "steps": [
+            {
+              "title": "Finn oversikten",
+              "text": "Logg inn på drammensbiblioteket.no og gå til «Mine lån»."
+            },
+            {
+              "title": "Velg bok",
+              "text": "Se under «Status» ved tittelen. Velg «Forny» hvis knappen vises."
+            },
+            {
+              "title": "Se ny frist",
+              "text": "Sjekk leveringsdatoen. Bøker med venteliste kan ikke fornyes."
+            }
+          ],
+          "media": [],
+          "sourceUrl": "https://www.drammensbiblioteket.no/faq",
+          "sourceTitle": "Drammensbibliotekene – vanlige spørsmål",
+          "reviewed": false,
+          "keywords": [
+            "fornye",
+            "forlenge",
+            "lån",
+            "frist",
+            "renew"
+          ],
+          "sourceCheckedAt": "2026-11-28"
+        },
+        {
+          "id": "reserver-bok",
+          "title": "Hvordan reserverer jeg en bok?",
+          "answer": "Velg tittelen og hentebiblioteket. Du får en bekreftelse når bestillingen er registrert.",
+          "category": "lanekort",
+          "steps": [
+            {
+              "title": "Åpne boken",
+              "text": "Logg inn på bibliotekets nettside, søk etter tittelen og åpne bokens egen side."
+            },
+            {
+              "title": "Velg hentested",
+              "text": "Trykk «Reserver». Velg biblioteket der du vil hente boken."
+            },
+            {
+              "title": "Bekreft bestillingen",
+              "text": "Velg «Lagre». Les meldingen over tittelen for å se om reservasjonen gikk gjennom."
+            }
+          ],
+          "media": [],
+          "sourceUrl": "https://www.drammensbiblioteket.no/faq",
+          "sourceTitle": "Drammensbibliotekene – vanlige spørsmål",
+          "reviewed": false,
+          "keywords": [
+            "reservere",
+            "bestille",
+            "hente",
+            "reservasjon",
+            "venteliste",
+            "reserve"
+          ],
+          "sourceCheckedAt": "2026-11-28"
+        },
+        {
+          "id": "biblio-eboker",
+          "title": "Hvordan kommer jeg i gang med Biblio?",
+          "answer": "Les eller lytt i Biblio med nasjonalt lånekort og PIN-kode. Eksisterende BookBites-brukere beholder kontoen sin.",
+          "category": "apper",
+          "steps": [
+            {
+              "title": "Åpne tjenesten",
+              "text": "Gå til biblio.app, eller åpne Biblio på iPhone, iPad eller Android."
+            },
+            {
+              "title": "Logg inn",
+              "text": "Har du brukt BookBites, bruk samme konto. Nye brukere velger land og registrerer seg med e-postadresse og passord."
+            },
+            {
+              "title": "Velg Drammen",
+              "text": "Koble biblioteket til kontoen ved å velge kommune og bibliotek og taste inn lånernummer og PIN-kode."
+            }
+          ],
+          "media": [],
+          "sourceUrl": "https://www.drammensbiblioteket.no/e-boker",
+          "sourceTitle": "Drammensbibliotekene – e-bøker og e-lydbøker",
+          "reviewed": false,
+          "keywords": [
+            "biblio",
+            "lydbok",
+            "e-bok",
+            "bookbites",
+            "ebook",
+            "audiobook"
+          ],
+          "sourceCheckedAt": "2026-11-28"
+        },
+        {
+          "id": "merapent",
+          "title": "Hvordan får jeg tilgang til meråpent?",
+          "answer": "Få oppgradert ditt eget bibliotekkort. Drammensbibliotekene oppgir meråpen tid fra kl. 07 til 23.",
+          "category": "merapent",
+          "steps": [
+            {
+              "title": "Sjekk aldersgrensen",
+              "text": "Bibliotekets avtale gjelder personer over 15 år. På Fjell er aldersgrensen 18 år."
+            },
+            {
+              "title": "Signer kontrakten",
+              "text": "Besøk biblioteket i betjent tid. Du kan fylle ut kontrakten der eller ta med utskrift av avtalen fra bibliotekets nettside."
+            },
+            {
+              "title": "Bruk ditt eget kort",
+              "text": "Ta med det oppgraderte bibliotekkortet når du besøker avdelingen. Sjekk lokale åpningstider og avvik før besøket."
+            }
+          ],
+          "media": [],
+          "sourceUrl": "https://www.drammensbiblioteket.no/nb/-/merapent-bibliotek",
+          "sourceTitle": "Drammensbibliotekene – meråpent bibliotek",
+          "reviewed": false,
+          "keywords": [
+            "meråpent",
+            "ubetjent",
+            "adgang",
+            "dør",
+            "åpne",
+            "after hours"
+          ],
+          "sourceCheckedAt": "2026-11-28"
+        },
+        {
+          "id": "apningstider",
+          "title": "Når er biblioteket åpent?",
+          "answer": "Drammen, Fjell, Mjøndalen og Svelvik har egne avdelingssider. Finn tider og kontaktopplysninger hos avdelingen.",
+          "category": "besok",
+          "steps": [
+            {
+              "title": "Velg avdeling",
+              "text": "Åpne «Våre bibliotek» og velg stedet du skal til."
+            },
+            {
+              "title": "Se dagens tider",
+              "text": "Sjekk om biblioteket er betjent på tidspunktet du vil komme."
+            },
+            {
+              "title": "Kontakt Drammensbiblioteket",
+              "text": "Hovedbiblioteket ligger i Grønland 58 i Drammen. Ring 32 04 54 00 eller bruk kontaktinformasjonen til din egen avdeling."
+            }
+          ],
+          "media": [],
+          "sourceUrl": "https://www.drammensbiblioteket.no/librarycontact",
+          "sourceTitle": "Drammensbibliotekene – våre bibliotek",
+          "reviewed": false,
+          "keywords": [
+            "åpningstider",
+            "åpent",
+            "besøk",
+            "kontakt",
+            "adresse",
+            "telefon",
+            "opening hours"
+          ],
+          "sourceCheckedAt": "2026-11-28"
+        },
+        {
+          "id": "hent-utskrift",
+          "title": "Jeg har betalt. Hvor er utskriften?",
+          "answer": "Drammen holder utskriften tilbake til du taster inn hentekoden ved skriveren. Koden er gyldig i 24 timer.",
+          "category": "utskrift",
+          "steps": [
+            {
+              "title": "Finn hentekoden",
+              "text": "Se etter den firesifrede koden som ble vist da du betalte."
+            },
+            {
+              "title": "Gå til riktig skriver",
+              "text": "Bruk nettbrettet ved den skriveren du valgte da du sendte filen."
+            },
+            {
+              "title": "Frigi dokumentet",
+              "text": "Tast inn de fire sifrene innen 24 timer etter bestillingen. Ta med alle sidene."
+            }
+          ],
+          "media": [],
+          "sourceUrl": "https://www.drammensbiblioteket.no/utskrift",
+          "sourceTitle": "Drammensbibliotekene – utskrift",
+          "reviewed": false,
+          "keywords": [
+            "hente",
+            "betalt",
+            "frigjøre",
+            "kode",
+            "papir",
+            "24 timer",
+            "printer code",
+            "release"
+          ],
+          "sourceCheckedAt": "2026-11-28"
+        }
+      ]
+    }
+  ]
+}
