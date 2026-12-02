@@ -236,7 +236,8 @@ function eventFeed(){
     const stamp=updated?' '+formatEventDate(updated,{day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'}):'';
     let message=feed.stale?'Viser sist hentede program'+stamp+'. Endringer kan mangle. ':'';
     if(count){
-      message+='Viser '+shown.length+' av '+count+' arrangementer'+(feed.hasMore?' i utvalget. Hele programmet finnes hos biblioteket.':'.');
+      const totalText = count===1 ? '1 arrangement' : count+' arrangementer';
+      message+=(shown.length<count ? 'Viser '+shown.length+' av '+totalText : totalText)+(feed.hasMore?' i utvalget. Hele programmet finnes hos biblioteket.':'.');
     }
     else if(feed.hasMore)message+='Ingen arrangementer for dette valget i utvalget. Se hele programmet hos biblioteket.';
     else if(feed.stale)message+='Det er ingen kommende arrangementer for dette valget i den lagrede oversikten.';
