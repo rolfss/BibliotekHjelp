@@ -173,8 +173,23 @@ function isProgramUrl(href){
 function programGuide(guide){return guide.id==='arrangementer' || isProgramUrl(guide.sourceUrl);}
 function programLink(){return link('Se kommende arrangementer',programPath,'primary event-program');}
 function alternateEventLink(href){
-  return typeof href==='string' && /^https:\/\/altskjer\.no\/arrangement\/[1-9]\d*-[a-z0-9]+(?:-[a-z0-9]+)*$/.test(href)
-    ? link('Se på Alt skjer',href,'event-alternate') : null;
+  if(typeof href!=='string' || href!==href.trim() || !/^https:\/\/altskjer\.no\/arrangement\/[1-9]\d*-[a-z0-9]+(?:-[a-z0-9]+)*$/.test(href))return null;
+  const anchor=link('Se på Alt skjer',href,'event-alternate');
+  anchor.setAttribute('data-listing-open','');
+  return anchor;
+}
+function listingFallback(href){
+  const url=node('input');
+  url.type='url';url.readOnly=true;url.value=href;
+  url.setAttribute('data-listing-url','');
+  const copy=text('button','Kopier adresse');
+  copy.type='button';copy.hidden=true;copy.setAttribute('data-copy-listing','');
+  const status=node('span');
+  status.setAttribute('role','status');status.setAttribute('data-copy-status','');
+  const fallback=node('details','listing-fallback',text('summary','Vis nettadresse'),
+    node('label','','Nettadresse til arrangementet på Alt skjer',url),copy,status);
+  fallback.setAttribute('data-listing-fallback','');
+  return fallback;
 }
 function registrationLink(event){
   const booking=event.booking;
@@ -226,11 +241,16 @@ function eventCard(event,branchNames,stale){
   if(alternate)alternate.setAttribute('aria-label','Se på Alt skjer, '+event.title+', '+dateLabel);
   const registrationHint=!status && !stale && event.registrationRequired && !booking;
   const hint=event.registrationType==='ticket'?'Se arrangementsdetaljene for billettinformasjon.':'Se arrangementsdetaljene for informasjon om påmelding.';
-  return node('li','event-card',node('div','event-top',badge,calendar),status?text('span',status,'event-status'):null,text('h3',event.title),
+  const card=node('li','event-card',node('div','event-top',badge,calendar),status?text('span',status,'event-status'):null,text('h3',event.title),
     event.summary?text('p',event.summary,'event-summary'):null,
     venue?node('p','event-place',icon('pin'),venue):null,
     registrationHint?text('p',hint,'event-registration-hint'):null,
     node('div','event-actions',eventLink,booking,alternate));
+  if(alternate){
+    card.setAttribute('data-listing-actions','');
+    card.append(listingFallback(alternate.href));
+  }
+  return card;
 }
 function eventFeed(){
   const section=node('section','block event-feed');section.id='arrangementer';section.setAttribute('aria-labelledby','events-heading');

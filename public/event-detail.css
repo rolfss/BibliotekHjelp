@@ -17,6 +17,7 @@
 .detail-facts dd:last-child{margin-bottom:0}
 .detail-facts h2,.detail-practical h2{font:400 1.5rem/1.2 var(--serif);color:var(--green);letter-spacing:-.035em}
 .detail-admission,.detail-source-row,.detail-open{border-top:1px solid #c7d5c8;margin-top:1.15rem;padding-top:1.05rem}
+.detail-source-row [data-listing-actions],.detail-source-row+p{margin-top:.8rem}
 .detail-open{font-weight:650}
 .detail-admission p{margin-top:.55rem}
 .detail-actions{display:flex;align-items:center;flex-wrap:wrap;gap:.65rem .9rem;margin-top:.8rem}

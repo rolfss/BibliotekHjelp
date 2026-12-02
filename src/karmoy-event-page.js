@@ -17,9 +17,23 @@ function destination(label, href, cls='') {
   return '<a class="'+html(cls)+'" href="'+html(href)+'">'+html(label)+'</a>';
 }
 
-function sourceDetails(url) {
-  const link = isListingUrl(url) ? '<p>'+destination('Se på Alt skjer',url,'detail-source')+'</p>' : '';
-  return '<div class="detail-source-row"><p>Kilde: Karmøy folkebibliotek</p>'+link+'</div>';
+function sourceDetails(listingUrl) {
+  const credit = '<p>Kilde: Karmøy folkebibliotek</p>';
+  if(!listingUrl)return '<div class="detail-source-row">'+credit+'</div>';
+  const url = html(listingUrl);
+  return `<div class="detail-source-row">
+    ${credit}
+    <div data-listing-actions>
+      <a href="${url}" data-listing-open>Se på Alt skjer</a>
+      <details data-listing-fallback>
+        <summary>Vis nettadresse</summary>
+        <label for="listing-url">Nettadresse til arrangementet</label>
+        <input id="listing-url" type="url" value="${url}" readonly spellcheck="false" data-listing-url>
+        <button type="button" hidden data-copy-listing>Kopier adresse</button>
+        <span role="status" data-copy-status></span>
+      </details>
+    </div>
+  </div>`;
 }
 
 function visitorContact() {
@@ -86,7 +100,7 @@ function admission(event, allowed, practical) {
   return '';
 }
 
-function frame(title,body) {
+function frame(title,body,hasListing=false) {
   return `<!doctype html>
 <html lang="nb">
 <head>
@@ -97,6 +111,7 @@ function frame(title,body) {
   <link rel="icon" href="/assets/bookmark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/event-detail.css">
+  ${hasListing?'<script defer src="/event-link-actions.js"></script>':''}
 </head>
 <body class="detail-page">
   <a class="skip" href="#main">Hopp til innhold</a>
@@ -140,6 +155,7 @@ export function renderEventPage({event,stale=false,status=200,now=new Date()}={}
     typeof line==='string' && line.trim() && (available || !registrationWords.test(line)));
   const info=practical.length?'<section class="detail-practical"><h2>Praktisk informasjon</h2>'+practical.map(line=>'<p>'+html(line)+'</p>').join('')+'</section>':'';
   const summary=typeof event.summary==='string' && event.summary.trim() ? '<p class="detail-summary">'+html(event.summary)+'</p>' : '';
+  const listingUrl=isListingUrl(event.alternateUrl)?event.alternateUrl:null;
   return frame(event.title,`<article class="detail-layout">
     <div class="detail-copy">
       ${statusText?'<p class="detail-state">'+statusText+'</p>':''}
@@ -151,8 +167,8 @@ export function renderEventPage({event,stale=false,status=200,now=new Date()}={}
     <aside class="detail-facts" aria-label="Tid, sted og påmelding">
       <dl><dt>Tid</dt><dd>${schedule(event,start)}</dd><dt>Sted</dt><dd>${html(venue)}</dd></dl>
       ${admission(event,available,practical)}
-      ${sourceDetails(event.alternateUrl)}
+      ${sourceDetails(listingUrl)}
       ${visitorContact()}
     </aside>
-  </article>`);
+  </article>`,Boolean(listingUrl));
 }

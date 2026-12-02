@@ -5,6 +5,7 @@ import { renderEventPage } from '../src/karmoy-event-page.js';
 const calendar='/l/karmoy#arrangementer';
 const official='https://bibliotek.karmoy.kommune.no/nb/arrangementer';
 const listing='https://altskjer.no/arrangement/117334-babytreff-pa-biblioteket';
+const copyScript='<script defer src="/event-link-actions.js"></script>';
 const now=new Date('2026-07-01T08:00:00Z');
 const upcoming={
   id:'e7fb1234',title:'Sommerverksted',venue:'Kopervik · Stua',
@@ -22,7 +23,7 @@ function visibleText(html) {
   return html.replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
 }
 
-test('detail HTML works without scripts and uses the date and time at the library',()=>{
+test('detail HTML needs no script for event information and shows library-local time',()=>{
   const html=page();
   const text=visibleText(html);
   assert.match(html,/<html\b[^>]*lang=["']nb["']/i);
@@ -53,9 +54,32 @@ test('verified alternate listings stay in the same tab and retain publisher cred
     listing+'/', listing.replace('-pa-','%2f'),listing+'\n',upcoming.url
   ]) {
     const invalidPage=page({alternateUrl:invalid});
-    assert.doesNotMatch(invalidPage,/altskjer\.no|Se på Alt skjer|bibliotek\.karmoy\.kommune\.no/i);
+    assert.doesNotMatch(invalidPage,/altskjer\.no|Se på Alt skjer|bibliotek\.karmoy\.kommune\.no|data-listing-|data-copy-|<script\b/i);
     assert.match(visibleText(invalidPage),/Kilde: Karmøy folkebibliotek/);
   }
+});
+
+test('native listing link and selectable address work without the optional copy script',()=>{
+  const html=page({alternateUrl:listing});
+  assert.deepEqual(html.match(/<script\b[^>]*>[\s\S]*?<\/script>/gi),[copyScript]);
+  const withoutScript=html.replace(copyScript,'');
+  const group=withoutScript.match(/<div\b[^>]*\bdata-listing-actions\b[^>]*>([\s\S]*?)<\/div>/)?.[1];
+  assert.ok(group);
+  const anchor=group.match(/<a\b[^>]*\bdata-listing-open\b[^>]*>Se på Alt skjer<\/a>/)?.[0];
+  assert.deepEqual(destinations(anchor || ''),[listing]);
+  assert.doesNotMatch(anchor,/target=|role=|onclick=|tabindex=/i);
+  const details=group.match(/<details\b[^>]*\bdata-listing-fallback\b[^>]*>([\s\S]*?)<\/details>/)?.[1];
+  assert.ok(details);
+  assert.match(details,/<summary>Vis nettadresse<\/summary>/);
+  const input=details.match(/<input\b[^>]*\bdata-listing-url\b[^>]*>/)?.[0];
+  assert.ok(input);
+  assert.equal(input.match(/\bvalue="([^"]*)"/)?.[1],listing);
+  assert.match(input,/\breadonly\b/);
+  const id=input.match(/\bid="([^"]+)"/)?.[1];
+  assert.ok(id);
+  assert.ok(details.includes('<label for="'+id+'">Nettadresse til arrangementet</label>'));
+  assert.match(details,/<button\b(?=[^>]*\bhidden\b)(?=[^>]*\bdata-copy-listing\b)[^>]*>Kopier adresse<\/button>/);
+  assert.match(details,/<span\b(?=[^>]*\brole="status")(?=[^>]*\bdata-copy-status\b)[^>]*><\/span>/);
 });
 
 test('actions use the structured registration destination for web, email and telephone',()=>{
@@ -136,11 +160,11 @@ test('publisher text is escaped, and unsafe source, registration and editorial U
   const html=page({
     title:'Tittel <x-bh> & mer',venue:'Rom <x-bh>',
     summary:'Tekst <script>alert(1)</script>',practicalInfo:['<x-bh>husk</x-bh>'],
-    url:'javascript:alert(1)',registrationRequired:true,
+    url:'javascript:alert(1)',alternateUrl:listing,registrationRequired:true,
     booking:{kind:'web',href:'https://secrets@booking.example.org/a'},
     infoLinks:[{label:'<x-bh>',href:'javascript:alert(2)'},{label:'Påmelding',href:'mailto:hei@example.org?bcc=fremmed@example.org'}]
   });
-  assert.doesNotMatch(html,/<(?:script|x-bh)\b/i);
+  assert.doesNotMatch(html.replace(copyScript,''),/<(?:script|x-bh)\b/i);
   assert.match(html,/Tittel &lt;x-bh&gt; &amp; mer/);
   assert.ok(!destinations(html).includes(official));
   assert.ok(!destinations(html).some(h=>/javascript:|secrets@|bcc=/i.test(h)));
