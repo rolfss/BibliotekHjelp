@@ -224,13 +224,16 @@ function eventCard(event,branchNames,stale){
   eventLink.setAttribute('aria-label','Se arrangement, '+event.title+', '+dateLabel);
   const booking=status || stale ? null : registrationLink(event);
   if(booking)booking.setAttribute('aria-label',booking.textContent+', '+event.title+', '+dateLabel);
+  const official=typeof event.url==='string' && event.url.startsWith(programUrl+'/')
+    ? calendarWebLink('Bibliotekets side',event.url,'event-official') : null;
+  if(official)official.setAttribute('aria-label','Se '+event.title+' på bibliotekets nettsted, '+dateLabel);
   const registrationHint=!status && !stale && event.registrationRequired && !booking;
   const hint=event.registrationType==='ticket'?'Se arrangementsdetaljene for billettinformasjon.':'Se arrangementsdetaljene for informasjon om påmelding.';
   return node('li','event-card',node('div','event-top',badge,calendar),status?text('span',status,'event-status'):null,text('h3',event.title),
     event.summary?text('p',event.summary,'event-summary'):null,
     venue?node('p','event-place',icon('pin'),venue):null,
     registrationHint?text('p',hint,'event-registration-hint'):null,
-    node('div','event-actions',eventLink,booking));
+    node('div','event-actions',eventLink,booking,official));
 }
 function eventFeed(){
   const section=node('section','block event-feed');section.id='arrangementer';section.setAttribute('aria-labelledby','events-heading');
