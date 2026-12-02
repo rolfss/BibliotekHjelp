@@ -1,6 +1,7 @@
 // Published LibryContent records belonging to Karmøy's official website.
-import { eventInfo } from './karmoy-event-info.js';
-export const sourceUrl = 'https://bibliotek.karmoy.kommune.no/nb/arrangementer';
+import { eventInfo, unavailableProgramHost } from './karmoy-event-info.js';
+import { alternateListing } from './karmoy-listings.js';
+export const sourceUrl = '/l/karmoy#arrangementer';
 const dataset = 'https://v0tvkqmw.apicdn.sanity.io/v2025-02-19/data/query/production';
 const siteId = '8e6455f1-49cd-43ce-9f60-eb8a8d2b743a';
 export const branches = [
@@ -10,7 +11,6 @@ export const branches = [
 const zone = 'Europe/Oslo';
 const dayFormat = new Intl.DateTimeFormat('sv-SE', {timeZone:zone, year:'numeric', month:'2-digit', day:'2-digit'});
 const localMidnight = new Intl.DateTimeFormat('en-GB',{timeZone:zone,hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
-const monthNames = ['jan','feb','mar','apr','mai','jun','jul','aug','sep','okt','nov','des'];
 const pageSize = 40;
 const maxPages = 20;
 const maxEvents = 1000;
@@ -76,13 +76,6 @@ export function isUpcoming(event,now) {
   if (event.dateOnly || dateOnlyPattern.test(stop)) return localDay(stop) >= dayFormat.format(now);
   return new Date(stop).getTime() >= now.getTime();
 }
-function linkFor(title, key, start) {
-  const suffix = key?.slice(0,8);
-  if (!/^[0-9a-f]{8}$/i.test(suffix || '')) return sourceUrl;
-  const slug = ascii(title).replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,30).replace(/-+$/,'');
-  const [,month,day] = localDay(start).split('-');
-  return sourceUrl+'/'+slug+'-'+day+'-'+monthNames[Number(month)-1]+'_'+suffix;
-}
 export function bookingDestination(raw) {
   if (typeof raw !== 'string' || raw.length > 2000 || /[\u0000-\u001f\u007f]/.test(raw)) return null;
   const value = raw.trim();
@@ -90,7 +83,7 @@ export function bookingDestination(raw) {
     if (/[\s\\]/.test(value) || /%(?:0[ad]|7f)/i.test(value)) return null;
     try {
       const url = new URL(value);
-      if (!url.hostname.includes('.') || url.username || url.password ||
+      if (!url.hostname.includes('.') || url.hostname.replace(/\.$/,'') === unavailableProgramHost || url.username || url.password ||
           /^(?:\d+\.){3}\d+$/.test(url.hostname) || /\.(?:local|localhost|internal)\.?$/i.test(url.hostname)) return null;
       return {kind:'web', href:url.href};
     } catch { return null; }
@@ -126,10 +119,12 @@ function asEvent(record, occurrence, key) {
   const end = validTimestamp(schedule.endsAt) ? (dayOnly ? localDay(schedule.endsAt) : new Date(schedule.endsAt).toISOString()) : undefined;
   const rawStatus = occurrence.eventStatus ?? record.eventStatus;
   const status = /cancel/i.test(rawStatus || '') ? 'cancelled' : /sold.?out|fully.?booked/i.test(rawStatus || '') ? 'soldOut' : 'available';
-  return {id:key,title,start,...(end && end>=start ? {end}:{}),dateOnly:dayOnly,status,
+  const event = {id:key,title,start,...(end && end>=start ? {end}:{}),dateOnly:dayOnly,status,
     ...locationInfo(record,occurrence),
     ...registrationInfo(record,occurrence,status),
-    url:linkFor(title,key,start)};
+    url:'/l/karmoy/arrangement/'+encodeURIComponent(key)};
+  const alternateUrl = alternateListing(event);
+  return alternateUrl ? {...event,alternateUrl} : event;
 }
 export function flattenCalendar(records, now) {
   const events = new Map();

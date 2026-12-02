@@ -1,31 +1,34 @@
 # BibliotekHjelp
 
-Selvbetjent hjelp for norske folkebiblioteker. Publikum kan stille et spørsmål, bla i lokale veiledninger eller skanne en QR-kode ved en tjeneste. Ansatte kan redigere og publisere fra nettleseren.
+Selvbetjent hjelp for besøkende ved Karmøy folkebibliotek. Publikum kan stille et spørsmål, bla i lokale veiledninger eller skanne en QR-kode ved en tjeneste. Ansatte kan redigere og publisere fra nettleseren.
 
 [Åpne piloten](https://bibliotekhjelp.rolfsselas.chatgpt.site/) · [Ansattportal](https://bibliotekhjelp.rolfsselas.chatgpt.site/admin) · [Visuell hurtigguide](https://bibliotekhjelp.rolfsselas.chatgpt.site/adminveiledning) · [Mål tiden på seks oppgaver](https://bibliotekhjelp.rolfsselas.chatgpt.site/brukertest)
 
 ## Pilotinnhold
 
-Asker, Bærum, Drammen og Karmøy har til sammen 38 veiledninger med offisielle kilder. Innholdet er merket for lokal godkjenning. Hver kommune har egen nettadresse, kunnskapsbase, statistikk og tilgangsliste. Den felles forsiden viser Karmøy ved første besøk. Velgeren øverst bytter bibliotek. Bruk bibliotekets egen lenke på lokale oppslag.
+Karmøy folkebibliotek omfatter Norheim, Kopervik, Åkrehamn og Skudeneshavn. Piloten åpner direkte på Karmøys forside. Seks kildebelagte veiledninger dekker besøk, arrangementer, utskrift og skanning, PC og internett, lånekort og fjernlån. Veiledningene er merket for lokal kvalitetssikring.
 
 | Hva vil du dele? | Eksempel |
 | --- | --- |
 | Hele tjenesten | `/` |
-| Ett bibliotek | `/l/asker` |
-| Et tema | `/l/baerum/c/utskrift` |
-| En veiledning | `/l/baerum/g/skriv-ut-mobil` |
+| Karmøy folkebibliotek | `/l/karmoy` |
+| Utskrift og skanning | `/l/karmoy/c/utskrift` |
+| Utskriftsveiledningen | `/l/karmoy/g/utskrift-skanning` |
+| Arrangementer i Skudeneshavn | `/l/karmoy?filial=skudeneshavn#arrangementer` |
 
 Bibliotek-, kategori- og veilednings-ID er uavhengige av tittelen. QR-kodene genereres på egen server og tåler senere redigering. Arkivering skjuler en veiledning til den gjenopprettes og publiseres igjen.
 
 ## Arrangementer i Karmøy
 
-[Se programmet for alle avdelinger](https://bibliotekhjelp.rolfsselas.chatgpt.site/l/karmoy#arrangementer). Velg Norheim, Kopervik, Åkrehamn eller Skudeneshavn for å vise én avdeling. Hver dato har en egen delbar side under `/l/karmoy/arrangement/{id}`. Siden viser tidspunkt, sted, bibliotekets omtale og eventuell påmelding. Besøkende kan åpne billettbestilling, e-post eller telefon direkte når arrangøren oppgir det. Avlysninger og utsolgte arrangementer følger kilden. Detaljsiden fungerer også uten JavaScript.
+Velg filial i programmet for å se hva som skjer lokalt. «Se arrangement» åpner en delbar side i BibliotekHjelp for akkurat denne datoen, også når arrangementet gjentas. Der står tidspunkt, sted, omtale og eventuell påmelding. Nettsiden virker uten JavaScript. [Se programmet for alle filialene](https://bibliotekhjelp.rolfsselas.chatgpt.site/l/karmoy#arrangementer).
 
-Worker-en henter publiserte arrangementer fra samme offentlige CMS som [bibliotekets kalender](https://bibliotek.karmoy.kommune.no/nb/arrangementer). Kilden er avgrenset til Karmøy-nettstedet og leses uten nøkler. Kalenderen hentes ved besøk, med fem minutters mellomlagring. Ved kildefeil kan en merket kopi vises i opptil ett døgn. Etter det vises en lenke til originalprogrammet. Ansatte oppdaterer arrangementene der de allerede publiserer dem.
+Billett- og påmeldingslenker åpnes i samme fane når arrangøren har publisert en destinasjon. Kontaktinformasjon vises når påmelding skjer via e-post eller telefon. «Se på Alt skjer» vises når en egen oppføring for samme arrangement og dato er kontrollert. Status som avlyst eller utsolgt følger bibliotekets publiserte opplysninger.
+
+Appen henter programmet fra bibliotekets offentlige publiseringssystem. Ansatte oppdaterer arrangementer der de allerede publiserer dem. Appen mellomlagrer programmet i fem minutter. Ved kildefeil kan den vise en merket kopi i opptil ett døgn, deretter får leseren beskjed om å prøve igjen.
 
 ## Administrasjon
 
-Oppstartskontoen er bundet til én forhåndsvalgt, verifisert e-postadresse. Første innlogging krever passordbytte. Kontoen kan opprette flere bibliotek. Hvert bibliotek kan gi egne ansatte tilgang og hente kopier av publiserte veiledninger fra andre bibliotek. Kopiene kan redigeres lokalt.
+Oppstartskontoen er bundet til én forhåndsvalgt, verifisert e-postadresse. Første innlogging krever passordbytte. Bibliotekets administrator kan gi ansatte tilgang til Karmøys innhold. Ansatte kan bruke maler og lage redigerbare kopier av eksisterende veiledninger.
 
 Utkast lagres mens ansatte skriver. Publisering oppdaterer den offentlige veiledningen umiddelbart. Samtidige endringer bruker versjonskontroll for å hindre at en kollegas endring overskrives. Bilde-, video- og dokumentvedlegg lagres i objektlager. Historiske publiseringer kan gjenopprettes til utkast. Ansatte kan importere tekst fra en støttet nettside, PDF med tekstlag, Word-dokument eller tekstfil.
 
@@ -35,7 +38,7 @@ Utkast lagres mens ansatte skriver. Publisering oppdaterer den offentlige veiled
 
 Worker-moduler og vanlig HTML, CSS og JavaScript holder driftskostnadene lave. D1 lagrer kontoer, rettigheter, utkast, publikasjoner og tellere. R2 lagrer filer og bibliotekvise sikkerhetskopier. Miniflare kjører samme Worker lokalt.
 
-Krever Node 22.18 eller nyere og npm. Fra prosjektets rot:
+Krever Node 22.18 eller nyere og npm. Kjør kommandoene fra prosjektmappen.
 
 ```sh
 npm ci
@@ -70,7 +73,7 @@ Rapporten teller spørsmål, visninger og tilbakemeldinger. Løsningsandel regne
 
 Før dagens første redaksjonelle endring lagres et øyeblikksbilde i R2. Det refererer til uforanderlige mediefiler. Ansatte kan også eksportere bibliotekets innhold og statistikk. En full gjenoppretting av kontoer krever sikkerhetskopi av D1 og separat sikring av de private driftshemmelighetene. Bruk databasetjenestens gjenopprettingsmuligheter, og prøv en gjenoppretting på separat lagring før ordinær drift. Instruksjoner finnes i [datalagring](docs/datalagring.md) og [lokal gjenoppretting](docs/gjenoppretting.md).
 
-For piloten er det ikke avtalt drift, behandlingsansvar, servicenivå eller godkjenning fra kommunene. Kildene er offentlige. Personverninformasjon er tilgjengelig på `/personvern`. Bibliotekansatte kan rapportere manglende funksjoner, feil svar og tidkrevende oppgaver fra ansattportalen.
+For piloten er det ikke avtalt drift, behandlingsansvar, servicenivå eller godkjenning fra Karmøy kommune. Kildene er offentlige. Personverninformasjon er tilgjengelig på `/personvern`. Bibliotekansatte kan rapportere manglende funksjoner, feil svar og tidkrevende oppgaver fra ansattportalen.
 
 ## Test i biblioteket
 

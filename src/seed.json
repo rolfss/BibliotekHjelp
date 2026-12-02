@@ -1185,10 +1185,10 @@
     {
       "id": "karmoy",
       "name": "Karmøy folkebibliotek",
-      "website": "https://bibliotek.karmoy.kommune.no/",
+      "website": "",
       "contactUrl": "https://www.karmoy.kommune.no/kk/klar-for-a-lare-noe-nytt/",
-      "hours": "Velg avdeling hos Karmøy folkebibliotek for å se når den er betjent.",
-      "hoursUrl": "https://bibliotek.karmoy.kommune.no/",
+      "hours": "Sjekk betjente åpningstider for din avdeling i bibliotekets oversikt.",
+      "hoursUrl": "https://karmoy.bib.no/cgi-bin/m2?mode=kontaktdetaljer",
       "phone": "52 81 16 15",
       "categories": [
         {
@@ -1255,11 +1255,11 @@
           "id": "arrangementer",
           "category": "besok",
           "title": "Hvor finner jeg arrangementene?",
-          "answer": "I programmet til Karmøy folkebibliotek kan du åpne hvert arrangement og se dato, klokkeslett og sted.",
+          "answer": "Velg «Arrangementer» i BibliotekHjelp. Filtrer på avdeling og åpne et arrangement for å se tid, sted og eventuell påmelding.",
           "steps": [
             {
               "title": "Åpne programmet",
-              "text": "Følg lenken til bibliotekets arrangementskalender under veiledningen."
+              "text": "Velg «Se kommende arrangementer». Velg en avdeling hvis du vil avgrense listen."
             },
             {
               "title": "Velg et arrangement",
@@ -1267,8 +1267,8 @@
             }
           ],
           "media": [],
-          "sourceUrl": "https://bibliotek.karmoy.kommune.no/nb/arrangementer",
-          "sourceTitle": "Karmøy folkebibliotek – arrangementskalender",
+          "sourceUrl": "https://bibliotekhjelp.rolfsselas.chatgpt.site/l/karmoy#arrangementer",
+          "sourceTitle": "Kommende arrangementer på Karmøy",
           "reviewed": false,
           "keywords": [
             "arrangement",
@@ -1382,7 +1382,7 @@
           "id": "fjernlan",
           "category": "lanekort",
           "title": "Kan jeg låne en bok fra et annet bibliotek?",
-          "answer": "Karmøy samarbeider med Haugesund, Tysvær og Vindafjord om fjernlån. Du kan bestille bøker fra disse bibliotekene og levere dem på ditt lokale bibliotek.",
+          "answer": "Gjennom fjernlån kan du bestille bøker fra samarbeidende bibliotek og levere dem på ditt lokale bibliotek i Karmøy.",
           "steps": [
             {
               "title": "Finn tittelen",
@@ -1395,7 +1395,7 @@
           ],
           "media": [],
           "sourceUrl": "https://www.karmoy.kommune.no/aktuelt-og-nyheter/karmoy-samarbeider-med-nabokommuner-om-boktransport-etter-konkurs.28724.aspx",
-          "sourceTitle": "Karmøy kommune – fjernlån mellom bibliotekene på Haugalandet",
+          "sourceTitle": "Karmøy kommune – lokal ordning for fjernlån",
           "reviewed": false,
           "keywords": [
             "fjernlån",
@@ -1403,9 +1403,6 @@
             "andre bibliotek",
             "lånesamarbeid",
             "levere",
-            "Haugesund",
-            "Tysvær",
-            "Vindafjord",
             "interlibrary loan",
             "wypożyczenia międzybiblioteczne"
           ]

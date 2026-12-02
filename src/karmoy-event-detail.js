@@ -116,7 +116,7 @@ export function createEventDetailResponse({
     if (typeof eventId !== 'string' || !ID.test(eventId)) return missing(method);
 
     // Drop query strings, cookies, authorization and visitor-specific headers from cache keys.
-    const key = new URL('/.calendar-cache/v1/karmoy/' + eventId, request.url).href;
+    const key = new URL('/.calendar-cache/v2/karmoy/' + eventId, request.url).href;
     const cache = edgeCache();
     const previous = await cached(key, cache, eventId);
     if (current(previous, clock())) return render(method, previous, clock());

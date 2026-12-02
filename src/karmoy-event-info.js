@@ -1,5 +1,6 @@
 // Extract only visitor-facing fields from Sanity Portable Text. No HTML is produced.
 const languages = ['nb', 'nn', 'en'];
+export const unavailableProgramHost = 'bibliotek.karmoy.kommune.no';
 const bookingWords = /billett|påmeld|meld(?:e)? (?:deg|dere) p[åa]|reserver(?:e)? (?:en )?plass|registr(?:er|ering|ation)|bestill|ticket|sign[ -]?up|book(?:ing| your| a place)/iu;
 const admission = /gratis|inngang(?:spris|sbillett)?|koster|kostar|\bpris\b|\d+\s*(?:kr\b|kroner|,-)|begrenset (?:med |antall )?plasser|fullboket|uts[oe]lgt|utsolgt|free (?:admission|entry)/iu;
 const logistics = /(?:ta med|husk|treng(?:er)? (?:ikke |ikkje )?|forberedelse|servering|server[et]|servert|aldersgrens|[0-9]+\.?(?:\s*[-–]\s*[0-9]+\.?)?\s*(?:klasse|år)|åpent for|hent(?:es|ing)|kan lever[ea]s|førstemann|tilrettelagt|oppmøte|møt opp|inngang fra|vi møtes|vi møtest|klokka|klokken|\bkl\.?\s*\d|opening hours|bring |meet at )/iu;
@@ -18,7 +19,7 @@ function bookingHref(raw) {
   if (!/^https:\/\//i.test(raw)) return '';
   try {
     const url = new URL(raw);
-    if (url.username || url.password || url.port || !/^(?:[a-z\d-]+\.)+[a-z]{2,}$/i.test(url.hostname) ||
+    if (url.hostname.replace(/\.$/,'') === unavailableProgramHost || url.username || url.password || url.port || !/^(?:[a-z\d-]+\.)+[a-z]{2,}$/i.test(url.hostname) ||
       /\.(?:local|localhost|internal|home|test|invalid)$/i.test(url.hostname)) return '';
     return url.href;
   } catch { return ''; }

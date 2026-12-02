@@ -4,6 +4,7 @@ import { renderEventPage } from '../src/karmoy-event-page.js';
 
 const calendar='/l/karmoy#arrangementer';
 const official='https://bibliotek.karmoy.kommune.no/nb/arrangementer';
+const listing='https://altskjer.no/arrangement/117334-babytreff-pa-biblioteket';
 const now=new Date('2026-07-01T08:00:00Z');
 const upcoming={
   id:'e7fb1234',title:'Sommerverksted',venue:'Kopervik · Stua',
@@ -32,18 +33,41 @@ test('detail HTML works without scripts and uses the date and time at the librar
   assert.match(text,/02[:.]30/);
   for(const detail of [upcoming.venue,upcoming.summary,...upcoming.practicalInfo])assert.ok(text.includes(detail));
   assert.ok(destinations(html).includes(calendar));
-  assert.ok(destinations(html).includes(upcoming.url));
+  assert.doesNotMatch(html,/bibliotek\.karmoy\.kommune\.no|Se på Alt skjer/);
+  assert.match(text,/Kilde: Karmøy folkebibliotek/);
+  assert.ok(destinations(html).includes('tel:+4752811615'));
+});
+
+test('verified alternate listings stay in the same tab and retain publisher credit',()=>{
+  const html=page({alternateUrl:listing});
+  assert.ok(destinations(html).includes(listing));
+  assert.match(html,/>Se på Alt skjer<\/a>/);
+  assert.match(visibleText(html),/Kilde: Karmøy folkebibliotek/);
+  assert.doesNotMatch(html,/\btarget\s*=|bibliotek\.karmoy\.kommune\.no/i);
+  for(const invalid of [
+    null,'https://altskjer.no/', 'https://altskjer.no/arrangement/117334',
+    listing.replace('/117334-', '/abc-'), listing.replace('/117334-', '/0-'),
+    listing.replace('https:', 'http:'), listing.replace('altskjer.no','bruker@altskjer.no'),
+    listing.replace('altskjer.no','www.altskjer.no'), listing.replace('altskjer.no','altskjer.no.evil.org'),
+    listing.replace('altskjer.no','altskjer.no:443'), listing+'#booking',listing+'?q=2',
+    listing+'/', listing.replace('-pa-','%2f'),listing+'\n',upcoming.url
+  ]) {
+    const invalidPage=page({alternateUrl:invalid});
+    assert.doesNotMatch(invalidPage,/altskjer\.no|Se på Alt skjer|bibliotek\.karmoy\.kommune\.no/i);
+    assert.match(visibleText(invalidPage),/Kilde: Karmøy folkebibliotek/);
+  }
 });
 
 test('actions use the structured registration destination for web, email and telephone',()=>{
   for(const booking of [
     {kind:'web',href:'https://booking.example.org/verksted'},
     {kind:'email',href:'mailto:verksted@example.org'},
-    {kind:'phone',href:'tel:+4752811615'}
+    {kind:'phone',href:'tel:+4755555555'}
   ]){
     const html=page({registrationRequired:true,registrationType:'registration',booking});
     assert.ok(destinations(html).includes(booking.href),booking.kind);
     assert.match(visibleText(html),/påmelding|meld (?:deg )?på/i);
+    assert.doesNotMatch(html,/\btarget\s*=/i);
   }
   const tickets='https://booking.example.org/billetter';
   const html=page({registrationRequired:true,registrationType:'ticket',booking:{kind:'web',href:tickets}});
@@ -58,12 +82,13 @@ test('admission text distinguishes known open admission, unknown terms and requi
   const required=page({registrationRequired:true,registrationType:'registration'});
   assert.doesNotMatch(visibleText(required),open);
   assert.match(visibleText(required),/påmeld/i);
-  assert.ok(destinations(required).includes(upcoming.url));
+  assert.ok(destinations(required).includes('tel:+4752811615'));
   const bodyUrl='https://billetter.example.org/workshop';
   const fromBody=page({registrationOpen:true,registrationRequired:false,
     practicalInfo:['Bestill billett før oppmøte.'],infoLinks:[{label:'Bestill billett',href:bodyUrl}]});
   assert.doesNotMatch(visibleText(fromBody),open);
   assert.ok(destinations(fromBody).includes(bodyUrl));
+  assert.doesNotMatch(fromBody,/\btarget\s*=/i);
 });
 
 test('closed occurrences suppress direct and rich-text booking destinations',()=>{
@@ -76,12 +101,12 @@ test('closed occurrences suppress direct and rich-text booking destinations',()=
     {start:'2026-06-30T12:00:00Z',end:'2026-06-30T13:00:00Z'},
     {start:'2026-06-30',end:'2026-06-30',dateOnly:true}
   ]){
-    const html=page({...invitation,...overrides});
+    const html=page({...invitation,...overrides,alternateUrl:listing});
     const links=destinations(html);
     assert.ok(!links.includes(signup));
     assert.ok(!links.includes(extra));
     assert.ok(links.includes(calendar));
-    assert.ok(links.includes(upcoming.url));
+    assert.ok(links.includes(listing));
   }
 });
 
@@ -96,7 +121,15 @@ test('all-day booking ends at local midnight and stale data is marked',()=>{
   const normal=visibleText(page());
   const stale=visibleText(page({},{stale:true}));
   assert.notEqual(stale,normal);
-  assert.ok(destinations(page({},{stale:true})).includes(upcoming.url));
+  assert.ok(destinations(page({alternateUrl:listing},{stale:true})).includes(listing));
+});
+
+test('unavailable publisher pages cannot return as booking or body links',()=>{
+  const html=page({registrationRequired:true,booking:{kind:'web',href:upcoming.url},
+    infoLinks:[{label:'Billetter',href:official},
+      {label:'Påmelding',href:'https://karmoey-folkebibliotek.bibliotek.io/nb/arrangementer'}]});
+  assert.doesNotMatch(html,/bibliotek\.karmoy\.kommune\.no|bibliotek\.io/);
+  assert.match(visibleText(html),/påmelding kreves/i);
 });
 
 test('publisher text is escaped, and unsafe source, registration and editorial URLs stay inactive',()=>{
@@ -109,7 +142,7 @@ test('publisher text is escaped, and unsafe source, registration and editorial U
   });
   assert.doesNotMatch(html,/<(?:script|x-bh)\b/i);
   assert.match(html,/Tittel &lt;x-bh&gt; &amp; mer/);
-  assert.ok(destinations(html).includes(official));
+  assert.ok(!destinations(html).includes(official));
   assert.ok(!destinations(html).some(h=>/javascript:|secrets@|bcc=/i.test(h)));
 });
 
@@ -120,9 +153,9 @@ test('a missing event and an unavailable source have distinct headings and a way
   assert.ok(heading(missing));
   assert.ok(heading(unavailable));
   assert.notEqual(heading(missing),heading(unavailable));
-  for(const html of [missing,unavailable]){
+  for(const html of [missing,unavailable,renderEventPage({status:429,now})]){
     assert.ok(destinations(html).includes(calendar));
-    assert.ok(destinations(html).includes(official));
-    assert.doesNotMatch(html,/<script\b/i);
+    assert.ok(destinations(html).includes('tel:+4752811615'));
+    assert.doesNotMatch(html,/<script\b|\btarget\s*=|bibliotek\.karmoy\.kommune\.no|Se på Alt skjer|eget program/i);
   }
 });

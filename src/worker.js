@@ -52,12 +52,11 @@ async function dispatch(request,env,ctx) {
     });
   }
   if(path==='/qr.svg') return qrResponse(request,env);
-  if(path==='/' && url.searchParams.has('bibliotek')) {
-    const legacy = url.searchParams.get('bibliotek');
-    const lib = legacy.startsWith('b-')?'baerum':legacy.startsWith('d-')?'drammen':null;
-    if(lib) return Response.redirect(new URL('/l/'+lib,url).href,302);
+  const libraryPage = /^\/l\/([a-zA-Z0-9_-]+)(?:\/|$)/.exec(path);
+  if ((path==='/' && url.searchParams.has('bibliotek')) || (libraryPage && libraryPage[1]!=='karmoy')) {
+    return Response.redirect(new URL('/l/karmoy',url).href,302);
   }
-  if(path==='/' || /^\/l\/[a-zA-Z0-9_-]+(?:\/[cg]\/[a-zA-Z0-9_-]+)?\/?$/.test(path)) return asset(request,'/index.html');
+  if(path==='/' || /^\/l\/karmoy(?:\/[cg]\/[a-zA-Z0-9_-]+)?\/?$/.test(path)) return asset(request,'/index.html');
   if(path==='/admin' || path==='/admin/') return asset(request,'/admin.html');
   if(path==='/adminveiledning') return asset(request,'/manual.html');
   if(path==='/brukertest') return asset(request,'/pilot.html');

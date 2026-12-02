@@ -1,5 +1,5 @@
 import { requireAdmin, rateLimit } from './auth.js';
-import { publishedLibrary, recordQuestion } from './data.js';
+import { publishedLibrary, publicLibraryId, recordQuestion } from './data.js';
 import { normalize, rankGuides, guideFacts, deviceType, topicOf, modelTerms, detectLanguage, languageCopy, isSensitive, adversarial, conditions } from './assist-search.js';
 import { translations } from './guide-languages.js';
 
@@ -119,10 +119,19 @@ async function modelOutput(env,system,user,schema,options={}) {
 }
 const selectionSchema={type:'object',properties:{guide:{type:'integer'},fact:{type:'integer'}},required:['guide','fact'],additionalProperties:false};
 function plain(answer,mode='staff') {return {answer,mode,guides:[],sources:[]};}
+const karmoySourceLabels = {
+  nb:{contact:'Kontakt Karmøy folkebibliotek',hours:'Åpningstider og kontakt for avdelingene'},
+  nn:{contact:'Kontakt Karmøy folkebibliotek',hours:'Opningstider og kontakt for avdelingane'},
+  en:{contact:'Contact Karmøy public library',hours:'Branch opening hours and contact details'},
+  pl:{contact:'Kontakt z biblioteką Karmøy',hours:'Godziny otwarcia i kontakt z filiami'}
+};
+function sourceLabel(lib,lang,purpose) {
+  return lib.id===publicLibraryId ? (karmoySourceLabels[lang] || karmoySourceLabels.nb)[purpose] : languageCopy(lang).source;
+}
 function contactAnswer(lib,lang,message) {
   const out=plain(message || languageCopy(lang).staff);
   const url=safeLink(lib.contactUrl);
-  if(url) out.sources=[{url,title:languageCopy(lang).source}];
+  if(url) out.sources=[{url,title:sourceLabel(lib,lang,'contact')}];
   return out;
 }
 function clarification(copy,guides,question,choices) {
@@ -138,7 +147,10 @@ export async function answerFrom(data,body,env={},allowModel=async()=>true) {
   // Answer a specialized equipment question only if that equipment occurs in local instructions.
   const requestedCapability=normalize(q).match(/\b(3d|vinyl|laser cutter|laserkutter|microfilm|mikrofilm|plakatformat|plotter|laminering|lamination|ocr|faks|fax)\b/);
   if(requestedCapability && !data.guides.some(g=>normalize([g.title,...guideFacts(g)].join(' ')).includes(requestedCapability[1]))) return contactAnswer(lib,lang);
-  if(Object.entries(knownLibraries).some(([id,pattern])=>id!==lib.id && pattern.test(normalize(q)))) return plain(copy.foreign);
+  if(Object.entries(knownLibraries).some(([id,pattern])=>id!==lib.id && pattern.test(normalize(q)))) return plain(lib.id===publicLibraryId ? ({
+    nb:'BibliotekHjelp gir veiledning for Karmøy folkebibliotek.',nn:'BibliotekHjelp gir rettleiing for Karmøy folkebibliotek.',
+    en:'BibliotekHjelp provides guidance for Karmøy public library.',pl:'BibliotekHjelp udziela informacji o bibliotece publicznej Karmøy.'
+  })[lang] : copy.foreign);
   if(/\b(gym|apotek|pharmacy|restaurant|restaurantens|bankfilial|swimming pool|treningssenter|veterinaer|skatteetaten)\b/.test(normalize(q))) return contactAnswer(lib,lang);
   if(context.failed) return contactAnswer(lib,lang,copy.failed);
   if(context.genericApp) {
@@ -174,7 +186,7 @@ export async function answerFrom(data,body,env={},allowModel=async()=>true) {
   if(!candidates.length) return contactAnswer(lib,lang);
   if(context.current){
     const url=safeLink(lib.hoursUrl);
-    if(url) return {...plain(copy.current,'guide'),sources:[{url,title:copy.source}],guides:references(candidates.filter(r=>r.guide.id==='apningstider').map(r=>r.guide))};
+    if(url) return {...plain(copy.current,'guide'),sources:[{url,title:sourceLabel(lib,lang,'hours')}],guides:references(candidates.filter(r=>r.guide.id==='apningstider').map(r=>r.guide))};
   }
   const deviceGuides=candidates.filter(r=>conditions(r.guide.title).print && guideDevice(r.guide));
   const otherSpecificQuestion=/pris|kost|betal|hente|hentekod|collect|pickup|printer number|skrivernummer|finn.{0,15}skriver|\bhvor\b.{0,25}skriver/.test(normalize(query));
@@ -259,7 +271,10 @@ export async function aiRoute(request,env,path) {
   const isDraft=path==='/api/compose';
   let body;
   try{body=JSON.parse(await readLimited(request.body,isDraft?128000:6000));}catch(e){return e instanceof Response?e:invalid('Kunne ikke lese forespørselen.');}
-  if(!body || typeof body!=='object' || !/^[a-z0-9][a-z0-9_-]{0,79}$/.test(body.library || ''))return invalid('Velg bibliotek først.');
+  if(!body || typeof body!=='object' || Array.isArray(body))return invalid('Kunne ikke lese forespørselen.');
+  if(!isDraft && body.library == null) body.library=publicLibraryId;
+  if(!isDraft && body.library!==publicLibraryId) return invalid('Denne tjenesten gjelder Karmøy folkebibliotek.',404);
+  if(!/^[a-z0-9][a-z0-9_-]{0,79}$/.test(body.library || ''))return invalid('Velg bibliotek først.');
   const allowModel=()=>withinModelBudget(request,env);
   if(isDraft) {
     const admin=await requireAdmin(request,env,body.library);
@@ -269,7 +284,7 @@ export async function aiRoute(request,env,path) {
   if(typeof body.question!=='string' || body.question.trim().length<2 || body.question.length>500)return invalid('Skriv et spørsmål på mellom 2 og 500 tegn.');
   body.question=body.question.trim();
   await rateLimit(request,env,'questions',45,600);
-  const data=await publishedLibrary(env,body.library);
+  const data=await publishedLibrary(env,publicLibraryId,new URL(request.url).origin);
   if(!data?.library) return invalid('Biblioteket finnes ikke.',404);
   const result=await answerFrom(data,body,env,allowModel);
   // Only an identifier is aggregated. Neither input nor answer is recorded.

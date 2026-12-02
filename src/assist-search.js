@@ -2,6 +2,7 @@ import { predictIntent } from './assist-classifier.js';
 // Weighted retrieval across the selected library's published guides only.
 // The same concepts connect common Norwegian, English and Polish expressions.
 const patterns = {
+  calendar: /arrangement|hva skjer|kva skjer|kommende program|kalender|\bevents?\b|programme|wydarzen|kalendarz/,
   printing: /utskrift|utskirft|utskirv|skriv(?:e|a|er)?(?: (?:jeg|eg|vi|man|du))? ut|skriveren|skriveut|skrivar|printer|print|papirkopi|wydruk|drukow|drukark/,
   copying: /kopier|kopimaskin|fotokopi|photocop|make a copy|ksero|kopiow/,
   scanning: /skann|scann|\bscan\b|digitaliser|skanow|zeskan/,

@@ -35,7 +35,7 @@ test('open, invalid, cancelled and sold-out records never publish an actionable 
     assert.equal(out.registrationRequired,false);
     assert.equal(out.booking,undefined);
   }
-  for(const value of ['javascript:alert(1)','https://user:pw@example.com/x','http://library.example/register','tel:12345678;ext=22','','https://127.0.0.1/',
+  for(const value of ['https://bibliotek.karmoy.kommune.no/nb/arrangementer/billett','javascript:alert(1)','https://user:pw@example.com/x','http://library.example/register','tel:12345678;ext=22','','https://127.0.0.1/',
        'https://site.example/\nmailto:other@site.no','mailto:contact@example.org?bcc=elsewhere@example.org','mailto:contact@example.org%0d%0aBCC:x@example.org','no@','Be om billett i døra']){
     assert.equal(needs(value).registrationRequired,true);
     assert.equal(needs(value).booking,undefined,value);

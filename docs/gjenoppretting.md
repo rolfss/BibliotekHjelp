@@ -6,7 +6,7 @@ Verktøyet er beregnet på den som drifter løsningen. Det bygger en ny SQLite-f
 2. Velg et nytt filnavn og kjør kommandoen fra prosjektmappen.
 
    ```sh
-   node scripts/restore-library.mjs bibliotek-asker.json kontroll-asker.sqlite
+   node scripts/restore-library.mjs bibliotek-karmoy.json kontroll-karmoy.sqlite
    ```
 
 3. Har du en SHA-256-kontrollsum fra da kopien ble tatt, legg til `--sha256` etterfulgt av kontrollsummen. Oppbevar den separat fra sikkerhetskopien. Verktøyet kontrollerer alltid format, bibliotekstilhørighet, filreferanser, versjoner og databasens integritet. Disse kontrollene alene kan ikke avgjøre hvem som laget eksporten eller oppdage endringer i en ellers gyldig svartekst.

@@ -122,7 +122,8 @@ async function initialize() {
   const u=state.me.user;
   $('#signout').hidden=!u;
   if(!u||u.mustChange||(!u.libraries?.length&&!u.owner)||['verify','reset','bootstrap'].includes(authFlow)){authView();return}
-  const all=await api('/api/libraries'); state.libraries=all.libraries||[];
+  const firstLibrary=u.libraries?.includes('karmoy') ? 'karmoy' : u.libraries?.[0];
+  state.libraries=firstLibrary ? (await api('/api/libraries/'+enc(firstLibrary)+'/workspaces')).libraries : [];
   const mine=state.libraries.filter(x=>(u.libraries||[]).includes(x.id));
   if(!mine.length){app.innerHTML='<section class="auth"><h1>Ditt bibliotek</h1><p>Kontoen har ingen aktive biblioteker.</p>'+(u.owner?button('new-library','Legg til bibliotek','primary'):'')+'</section>';return}
   const wanted=state.lib||local.get('bh.admin.library');
@@ -279,7 +280,7 @@ async function sharedDialog(){
   const libs=state.libraries;openDialog('Gjenbruk en veiledning','<p>Velg en publisert veiledning og tilpass kopien til ditt bibliotek.</p><form data-form="share" class="stack">'+inlineError+'<label>Hent fra bibliotek<select name="fromLibrary" id="source-library">'+libs.map(l=>option(l.id,l.name,state.lib)).join('')+'</select></label><label>Veiledning<select name="fromGuide" id="source-guide" required></select></label><label>Plasser kopien i kategori<select name="category" required>'+state.data.categories.map(c=>option(c.id,c.title)).join('')+'</select></label><button class="primary">Lag lokal kopi</button></form>');
   async function load(){
     const select=$('#source-library'),id=select.value,dst=$('#source-guide'),submit=$('button.primary',dialog);dst.innerHTML=option('','Henter veiledninger …');submit.disabled=true;
-    try{const lib=await api('/api/libraries/'+enc(id));if(!dialog.open||select.value!==id)return;dst.innerHTML=lib.guides.length?lib.guides.map(g=>option(g.id,g.title)).join(''):option('','Ingen publiserte veiledninger');submit.disabled=!lib.guides.length}catch(e){showError(e,select)}
+    try{const lib=await api(path()+'/templates/'+enc(id));if(!dialog.open||select.value!==id)return;dst.innerHTML=lib.guides.length?lib.guides.map(g=>option(g.id,g.title)).join(''):option('','Ingen publiserte veiledninger');submit.disabled=!lib.guides.length}catch(e){showError(e,select)}
   }
   $('#source-library').onchange=load;await load();
 }

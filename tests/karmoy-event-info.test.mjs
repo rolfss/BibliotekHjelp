@@ -45,7 +45,7 @@ test('publishes marked registration links, rejects dangling marks and unrelated 
 });
 
 test('rejects unsafe destinations and controls, caps output without fetching URLs',()=>{
-  const invalid=['javascript:alert(1)','data:text/html,hi','http://external.example.org/',
+  const invalid=['https://bibliotek.karmoy.kommune.no/nb/arrangementer/billett','javascript:alert(1)','data:text/html,hi','http://external.example.org/',
     'https://kurs.example.org@localhost/','https://127.0.0.1/','https://kurs.example.org:9911/',
     'https://kurs.example.org/\nmal','mailto:test@example.org?subject=injected'];
   const blocks=invalid.map((url,index)=>({...block(span('Billetter','a'+index)),markDefs:[link('a'+index,url)]}));

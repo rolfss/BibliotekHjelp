@@ -1,4 +1,5 @@
-import { bookingDestination, branches, isUpcoming, sourceUrl } from './karmoy-events.js';
+import { bookingDestination, branches, isUpcoming } from './karmoy-events.js';
+import { isListingUrl } from './karmoy-listings.js';
 
 const library = '/l/karmoy';
 const calendar = library + '#arrangementer';
@@ -13,18 +14,25 @@ function html(value) {
 }
 
 function destination(label, href, cls='') {
-  const attrs = href.startsWith('https://') ? ' target="_blank" rel="noopener noreferrer"' : '';
-  return '<a class="'+html(cls)+'" href="'+html(href)+'"'+attrs+'>'+html(label)+'</a>';
+  return '<a class="'+html(cls)+'" href="'+html(href)+'">'+html(label)+'</a>';
 }
 
-function sourceLink(raw) {
-  let target;
-  try { target = new URL(raw); } catch { /* A listing is always available as a fallback. */ }
-  const catalog = new URL(sourceUrl);
-  const detail = target?.origin===catalog.origin && !target.username && !target.password &&
-    target.pathname.startsWith(catalog.pathname+'/') && target.pathname.replace(/\/+$/,'')!==catalog.pathname;
-  return detail ? destination('Se arrangementet hos biblioteket',target.href,'detail-source') :
-    destination('Åpne bibliotekets program',sourceUrl,'detail-source');
+function sourceDetails(url) {
+  const link = isListingUrl(url) ? '<p>'+destination('Se på Alt skjer',url,'detail-source')+'</p>' : '';
+  return '<div class="detail-source-row"><p>Kilde: Karmøy folkebibliotek</p>'+link+'</div>';
+}
+
+function visitorContact() {
+  return '<p>Spørsmål? Ring hovedbiblioteket på '+destination('52 81 16 15','tel:+4752811615','detail-source')+'.</p>';
+}
+
+function directBooking(raw) {
+  const action = bookingDestination(raw);
+  if(action?.kind==='web') {
+    const host = new URL(action.href).hostname.replace(/\.$/,'');
+    if(host==='bibliotek.karmoy.kommune.no' || host==='karmoey-folkebibliotek.bibliotek.io')return null;
+  }
+  return action;
 }
 
 function instant(value) {
@@ -49,7 +57,7 @@ function schedule(event,start) {
 
 function admission(event, allowed, practical) {
   if(!allowed)return '';
-  const normalized = bookingDestination(event.booking?.href);
+  const normalized = directBooking(event.booking?.href);
   const direct = event.registrationRequired===true && normalized?.kind && normalized.kind===event.booking?.kind ? normalized : null;
   const actions = [];
   const used = new Set();
@@ -61,7 +69,7 @@ function admission(event, allowed, practical) {
   }
   for(const item of Array.isArray(event.infoLinks)?event.infoLinks:[]) {
     if(typeof item?.href!=='string' || !/^(?:https:\/\/|mailto:|tel:)/i.test(item.href))continue;
-    const safe = bookingDestination(item.href);
+    const safe = directBooking(item.href);
     if(!safe || used.has(safe.href))continue;
     const label = typeof item.label==='string' && item.label.trim() ? item.label.trim() : 'Påmelding';
     actions.push(destination(label,safe.href,actions.length?'secondary':'primary'));
@@ -71,7 +79,7 @@ function admission(event, allowed, practical) {
   const hasInstructions = practical.some(line=>registrationWords.test(line)) || registrationWords.test(event.summary || '');
   if(event.registrationRequired===true) {
     const ticket = event.registrationType==='ticket';
-    const hint = hasInstructions ? '' : '<p>'+ (ticket?'Se bibliotekets opplysninger om billetter.':'Se bibliotekets opplysninger om påmelding.') +'</p>';
+    const hint = hasInstructions ? '' : '<p>'+ (ticket?'Kontakt hovedbiblioteket for informasjon om billetter.':'Kontakt hovedbiblioteket for informasjon om påmelding.') +'</p>';
     return '<section class="detail-admission"><h2>'+ (ticket?'Billetter kreves':'Påmelding kreves') +'</h2>'+hint+'</section>';
   }
   if(event.registrationOpen===true && !hasInstructions)return '<p class="detail-open">Ingen påmelding</p>';
@@ -107,15 +115,15 @@ function frame(title,body) {
 
 function unavailable(status) {
   let title='Arrangementet kan ikke lastes akkurat nå';
-  let message='Prøv igjen om litt. Du kan også åpne bibliotekets eget program.';
+  let message='Prøv igjen om litt.';
   if(status===404){
     title='Arrangementet finnes ikke';
     message='Arrangementet kan være fjernet, eller lenken kan være feil. Gå til kalenderen for å se kommende arrangementer.';
   }else if(status===429){
     title='Vent litt før du prøver igjen';
-    message='Du har åpnet mange arrangementer på kort tid. Bibliotekets eget program er også tilgjengelig.';
+    message='Du har åpnet mange arrangementer på kort tid. Prøv igjen om litt.';
   }
-  return frame(title,'<section class="detail-unavailable"><h1>'+html(title)+'</h1><p>'+html(message)+'</p><div class="detail-actions"><a class="primary" href="'+calendar+'">Se kommende arrangementer</a>'+sourceLink(null)+'</div></section>');
+  return frame(title,'<section class="detail-unavailable"><h1>'+html(title)+'</h1><p>'+html(message)+'</p><div class="detail-actions"><a class="primary" href="'+calendar+'">Se kommende arrangementer</a></div>'+visitorContact()+'</section>');
 }
 
 export function renderEventPage({event,stale=false,status=200,now=new Date()}={}) {
@@ -143,7 +151,8 @@ export function renderEventPage({event,stale=false,status=200,now=new Date()}={}
     <aside class="detail-facts" aria-label="Tid, sted og påmelding">
       <dl><dt>Tid</dt><dd>${schedule(event,start)}</dd><dt>Sted</dt><dd>${html(venue)}</dd></dl>
       ${admission(event,available,practical)}
-      <p class="detail-source-row">${sourceLink(event.url)}</p>
+      ${sourceDetails(event.alternateUrl)}
+      ${visitorContact()}
     </aside>
   </article>`);
 }

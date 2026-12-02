@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#123d32">
-  <meta name="description" content="Få hjelp med utskrift, lånekort og digitale tjenester på ditt bibliotek. Åpne en lokal veiledning eller still et spørsmål.">
-  <title>BibliotekHjelp – Hjelp på ditt bibliotek</title>
+  <meta name="description" content="Finn veiledninger og arrangementer ved Karmøy folkebibliotek i Kopervik, på Norheim, i Åkrehamn og i Skudeneshavn.">
+  <title>BibliotekHjelp – Karmøy folkebibliotek</title>
   <link rel="icon" href="/assets/bookmark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/styles.css">
   <script src="/app.js" defer></script>
@@ -14,18 +14,18 @@
   <a class="skip" href="#main">Hopp til innhold</a>
   <header class="mast">
     <div class="wrap mast-inner">
-      <a class="brand" id="brand" href="/" aria-label="BibliotekHjelp, forsiden">
+      <a class="brand" id="brand" href="/l/karmoy" aria-label="BibliotekHjelp, forsiden">
         <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M15.9 9.5c-3.7-2.6-7.4-3.2-11.1-2.4v16c3.9-.8 7.6-.1 11.1 2.3 3.6-2.4 7.3-3.1 11.2-2.3v-16c-3.7-.8-7.5-.2-11.2 2.4Zm0 0v16" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.4 11.7c1.4 0 2.7.5 4 1.1m7.1.1c1.2-.7 2.6-1.1 4-1.2" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/></svg></span>
         <span>Bibliotek<span class="brand-light">Hjelp</span></span>
       </a>
       <nav class="mast-nav" aria-label="Hovedmeny">
-        <a id="home-nav" href="/">Finn hjelp</a>
-        <a id="topics-nav" href="/#tema">Veiledninger</a>
-        <button type="button" data-action="about">Om biblioteket</button>
+        <a id="home-nav" href="/l/karmoy">Finn hjelp</a>
+        <a id="topics-nav" href="/l/karmoy#tema">Veiledninger</a>
+        <a href="/l/karmoy#arrangementer">Arrangementer</a>
       </nav>
-      <button type="button" class="library-button" data-action="libraries" aria-label="Velg bibliotek" aria-haspopup="dialog">
+      <button type="button" class="library-button" data-action="about" aria-label="Avdelinger og kontakt ved Karmøy folkebibliotek" aria-haspopup="dialog">
         <svg viewBox="0 0 24 24" class="icon" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.4"/></svg>
-        <span id="current-library">Henter bibliotek …</span>
+        <span>Karmøy folkebibliotek</span>
         <svg viewBox="0 0 24 24" class="chevron" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m7 9 5 5 5-5"/></svg>
       </button>
     </div>
@@ -34,7 +34,7 @@
     <section class="hero">
       <div class="hero-copy">
         <h1>Hva trenger du<br><em>hjelp med?</em></h1>
-        <p>Spør om utskrift, lån, apper og andre tjenester på biblioteket ditt.</p>
+        <p>Spør om lån, apper og praktiske tjenester hos Karmøy folkebibliotek.</p>
         <form id="question-form" class="searchbox">
           <label class="sr" for="question">Spørsmål til BibliotekHjelp</label>
           <input id="question" disabled type="text" minlength="2" maxlength="500" placeholder="Skriv spørsmålet ditt her …" autocomplete="off" required>
@@ -57,6 +57,6 @@
     </div>
   </footer>
   <dialog id="dialog" class="dialog" aria-labelledby="dialog-title"><div id="dialog-body"></div></dialog>
-  <noscript><div class="no-js">Slå på JavaScript for å åpne veiledningene. Bibliotekets eget nettsted har også informasjon om tjenestene.</div></noscript>
+  <noscript><div class="no-js">Slå på JavaScript for å åpne veiledninger og arrangementsoversikten.</div></noscript>
 </body>
 </html>

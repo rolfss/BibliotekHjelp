@@ -4,12 +4,13 @@ const main = document.getElementById('main');
 const dialog = document.getElementById('dialog');
 const dialogBody = document.getElementById('dialog-body');
 const route = location.pathname.split('/').filter(Boolean);
-const libraryId = route[0] === 'l' ? route[1] : preference('library', 'karmoy');
-const routeKind = route[2];
-const routeId = route[3];
-const libraryPath = '/l/' + encodeURIComponent(libraryId);
-const apiPath = '/api/libraries/' + encodeURIComponent(libraryId);
-const state = {libraries: [], library: null, categories: [], guides: [], media: [], pending: false, lastQuestion: '', followup: false, votes: new Set()};
+const libraryId = 'karmoy';
+const libraryPath = '/l/karmoy';
+const apiPath = '/api/libraries/karmoy';
+const localRoute = route[0] === 'l' && route[1] === libraryId;
+const routeKind = localRoute ? route[2] : null;
+const routeId = localRoute ? route[3] : null;
+const state = {library: null, categories: [], guides: [], media: [], pending: false, lastQuestion: '', followup: false, votes: new Set()};
 const shapes = {
   book:'<path d="M3 4.7c3.4-.6 6.4.2 9 2.1 2.6-1.9 5.6-2.7 9-2.1v14.6c-3.3-.6-6.4.1-9 2-2.6-1.9-5.7-2.6-9-2Z"/><path d="M12 6.8v14.5"/>',
   print:'<path d="M6 8V3h12v5M6 17H3v-7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v7h-3"/><path d="M6 14h12v7H6zM16 11h1"/>',
@@ -54,7 +55,7 @@ function link(label,href,cls='') {
 function external(label,url,cls='') {
   try {
     const parsed=new URL(url);
-    if (!['https:','http:'].includes(parsed.protocol)) return null;
+    if (!['https:','http:'].includes(parsed.protocol) || parsed.username || parsed.password || parsed.hostname==='bibliotek.karmoy.kommune.no') return null;
     return link(label,parsed.href,cls);
   } catch { return null; }
 }
@@ -87,7 +88,7 @@ function pict(cat) {const type=pictType(cat);return node('span','pict t-'+type,i
 function showError(message,heading='Vi kunne ikke hente veiledningene') {
   main.replaceChildren(node('section','screen-error',text('h1',heading),text('p',message),link('Til forsiden','/','secondary'),action('Prøv igjen',()=>location.reload())));
 }
-function libraryName(){return state.library?.name || 'biblioteket';}
+function libraryName(){return state.library?.name || 'Karmøy folkebibliotek';}
 function crumb(cat,guide) {
   const c=node('nav','crumb',link('Finn hjelp',homeURL())); c.setAttribute('aria-label','Brødsmulesti');
   if(cat)c.append(icon('right'),guide?link(cat.title,catURL(cat.id)):text('span',cat.title));
@@ -96,8 +97,7 @@ function crumb(cat,guide) {
 }
 function delayedStatus(el,message){el.replaceChildren(text('p',message,'inline-error'));}
 function helpBox(){
-  const contact=external('Kontakt biblioteket',state.library?.contactUrl,'secondary');
-  return node('aside','help-box',icon('chat'),node('div','',text('h2','Trenger du mer hjelp?'),text('p','Bibliotekansatte kan hjelpe deg videre hvis du står fast.')),contact||action('Om biblioteket',showAbout));
+  return node('aside','help-box',icon('chat'),node('div','',text('h2','Trenger du mer hjelp?'),text('p','Bibliotekansatte kan hjelpe deg videre hvis du står fast.')),action('Avdelinger og kontakt',showAbout));
 }
 function selectField(label,options,key,defaultValue){
   const sel=node('select'); sel.id='bh-'+key;
@@ -144,7 +144,7 @@ function topicSection(){
   if(!state.categories.length)section.append(text('p','Biblioteket har foreløpig ingen publiserte temaer.','empty'));
   return section;
 }
-const programUrl = 'https://bibliotek.karmoy.kommune.no/nb/arrangementer';
+const programPath = libraryPath+'#arrangementer';
 const programBranches = [
   {id:'kopervik',name:'Kopervik'}, {id:'norheim',name:'Norheim'},
   {id:'akrehamn',name:'Åkrehamn'}, {id:'skudeneshavn',name:'Skudeneshavn'}
@@ -161,22 +161,20 @@ function eventDate(value,dateOnly=false){
     ? new Date(value.slice(0,10)+'T12:00:00Z') : new Date(value);
   return Number.isFinite(date.getTime()) ? date : null;
 }
-function isProgramUrl(url){
-  return typeof url==='string' && url.split(/[?#]/,1)[0].replace(/\/$/,'')===programUrl;
+function isProgramUrl(href){
+  if(typeof href!=='string' || !href)return false;
+  try{
+    const url=new URL(href,location.origin);
+    const path=url.pathname.replace(/\/$/,'');
+    return (url.origin===location.origin && path===libraryPath && url.hash==='#arrangementer') ||
+      (url.hostname==='bibliotek.karmoy.kommune.no' && path==='/nb/arrangementer');
+  }catch{return false;}
 }
-function programLink(){
-  return link('Se kommende arrangementer',libraryPath+'#arrangementer','primary event-program');
-}
-function calendarWebLink(label,href,cls=''){
-  let url;
-  try{url=new URL(href);}catch{return null;}
-  if(!['http:','https:'].includes(url.protocol) || url.username || url.password)return null;
-  const a=link(label,url.href,cls);
-  if(url.origin!==location.origin){
-    a.target='_blank';
-    a.rel='noopener noreferrer';
-  }
-  return a;
+function programGuide(guide){return guide.id==='arrangementer' || isProgramUrl(guide.sourceUrl);}
+function programLink(){return link('Se kommende arrangementer',programPath,'primary event-program');}
+function alternateEventLink(href){
+  return typeof href==='string' && /^https:\/\/altskjer\.no\/arrangement\/[1-9]\d*-[a-z0-9]+(?:-[a-z0-9]+)*$/.test(href)
+    ? link('Se på Alt skjer',href,'event-alternate') : null;
 }
 function registrationLink(event){
   const booking=event.booking;
@@ -184,7 +182,7 @@ function registrationLink(event){
   const href=booking.href.trim();
   if(booking.kind==='web'){
     const label=event.registrationType==='ticket'?'Hent billetter':'Til påmelding';
-    return calendarWebLink(label,href,'event-booking');
+    return external(label,href,'event-booking');
   }
   if(booking.kind==='email' && /^mailto:[^\s@,;?&#]+@[^\s@,;?&#]+$/i.test(href)){
     return link('Meld deg på via e-post',href,'event-booking');
@@ -224,45 +222,34 @@ function eventCard(event,branchNames,stale){
   eventLink.setAttribute('aria-label','Se arrangement, '+event.title+', '+dateLabel);
   const booking=status || stale ? null : registrationLink(event);
   if(booking)booking.setAttribute('aria-label',booking.textContent+', '+event.title+', '+dateLabel);
-  const official=typeof event.url==='string' && event.url.startsWith(programUrl+'/')
-    ? calendarWebLink('Bibliotekets side',event.url,'event-official') : null;
-  if(official)official.setAttribute('aria-label','Se '+event.title+' på bibliotekets nettsted, '+dateLabel);
+  const alternate=alternateEventLink(event.alternateUrl);
+  if(alternate)alternate.setAttribute('aria-label','Se på Alt skjer, '+event.title+', '+dateLabel);
   const registrationHint=!status && !stale && event.registrationRequired && !booking;
   const hint=event.registrationType==='ticket'?'Se arrangementsdetaljene for billettinformasjon.':'Se arrangementsdetaljene for informasjon om påmelding.';
   return node('li','event-card',node('div','event-top',badge,calendar),status?text('span',status,'event-status'):null,text('h3',event.title),
     event.summary?text('p',event.summary,'event-summary'):null,
     venue?node('p','event-place',icon('pin'),venue):null,
     registrationHint?text('p',hint,'event-registration-hint'):null,
-    node('div','event-actions',eventLink,booking,official));
+    node('div','event-actions',eventLink,booking,alternate));
 }
 function eventFeed(){
   const section=node('section','block event-feed');section.id='arrangementer';section.setAttribute('aria-labelledby','events-heading');
   const heading=text('h2','Arrangementer');heading.id='events-heading';
   const select=node('select');select.id='event-branch';select.setAttribute('aria-controls','event-results');
   const label=text('label','Avdeling');label.htmlFor=select.id;
-  const branches=new Map();
-  function setBranches(list,preferred){
-    branches.clear();
-    const all=text('option','Alle avdelinger');all.value='';
-    select.replaceChildren(all);
-    for(const branch of list){
-      if(!branch?.id || !branch.name || branches.has(branch.id))continue;
-      branches.set(branch.id,branch.name);
-      const option=text('option',branch.name);option.value=branch.id;select.append(option);
-    }
-    select.value=branches.has(preferred)?preferred:'';
+  const branches=new Map(programBranches.map(branch=>[branch.id,branch.name]));
+  const all=text('option','Alle avdelinger');all.value='';select.append(all);
+  for(const branch of programBranches){
+    const option=text('option',branch.name);option.value=branch.id;select.append(option);
   }
-  const initialBranch=new URL(location.href).searchParams.get('filial');
-  setBranches(programBranches,initialBranch);
-  const subtitle=text('p','Kommende arrangementer på Karmøy folkebibliotek.','event-subtitle');
+  const preferred=new URL(location.href).searchParams.get('filial');
+  select.value=branches.has(preferred)?preferred:'';
+  const subtitle=text('p','Kommende arrangementer fra Karmøy folkebibliotek.','event-subtitle');
   section.append(node('div','event-heading',node('div','',heading,subtitle),node('div','event-filter',label,select)));
   const results=node('div');results.id='event-results';
   const notice=node('p','event-notice');notice.setAttribute('role','status');
-  const source=node('div','event-source');
-  section.append(notice,results,source);
+  section.append(notice,results);
   let feed=null,limit=3,nearby=!('IntersectionObserver' in window),loading=false,attempted=false;
-  const sourceLink=(url)=>calendarWebLink('Hele programmet hos biblioteket',url) || calendarWebLink('Hele programmet hos biblioteket',programUrl);
-  const showSource=()=>source.replaceChildren(sourceLink(feed?.moreUrl || feed?.sourceUrl || programUrl));
   function render(){
     if(!feed)return;
     const matching=feed.events.filter(e=>e && (!select.value || e.branch===select.value || (Array.isArray(e.branchIds)&&e.branchIds.includes(select.value))));
@@ -273,9 +260,9 @@ function eventFeed(){
     let message=feed.stale?'Viser sist hentede program'+stamp+'. Endringer kan mangle. ':'';
     if(count){
       const totalText = count===1 ? '1 arrangement' : count+' arrangementer';
-      message+=(shown.length<count ? 'Viser '+shown.length+' av '+totalText : totalText)+(feed.hasMore?' i utvalget. Hele programmet finnes hos biblioteket.':'.');
+      message+=(shown.length<count ? 'Viser '+shown.length+' av '+totalText : totalText)+(feed.hasMore?' i utvalget.':'.');
     }
-    else if(feed.hasMore)message+='Ingen arrangementer for dette valget i utvalget. Se hele programmet hos biblioteket.';
+    else if(feed.hasMore)message+='Ingen kommende arrangementer for dette valget i utvalget.';
     else if(feed.stale)message+='Det er ingen kommende arrangementer for dette valget i den lagrede oversikten.';
     else message+='Ingen kommende arrangementer er oppført'+(select.value?' for '+branches.get(select.value):'')+'.';
     notice.textContent=message;notice.classList.toggle('stale',Boolean(feed.stale));
@@ -291,7 +278,6 @@ function eventFeed(){
         results.append(more);
       }
     }
-    showSource();
   }
   select.addEventListener('change',()=>{
     limit=3;
@@ -313,15 +299,12 @@ function eventFeed(){
       const next=await request(apiPath+'/events');
       if(!Array.isArray(next.events))throw Error('Ukjent svarformat');
       if(!section.isConnected)return;
-      if(Array.isArray(next.branches) && next.branches.length){
-        setBranches(next.branches,new URL(location.href).searchParams.get('filial'));
-      }
       feed={...next,events:next.events.filter(e=>e?.id && e.title && eventDate(e.start,e.dateOnly===true))};
       render();cleanup();
     }catch{
       if(!section.isConnected)return;
-      notice.textContent='Vi kunne ikke hente arrangementene. Prøv igjen eller åpne bibliotekets program.';
-      results.replaceChildren(action('Prøv igjen',()=>{attempted=false;maybeLoad();},'secondary'));showSource();
+      notice.textContent='Vi kunne ikke hente arrangementene. Prøv igjen om litt.';
+      results.replaceChildren(action('Prøv igjen',()=>{attempted=false;maybeLoad();},'secondary'));
     }finally{
       loading=false;results.removeAttribute('aria-busy');
     }
@@ -330,7 +313,7 @@ function eventFeed(){
     nearby=entries.some(entry=>entry.isIntersecting);
     if(nearby)maybeLoad();
   },{rootMargin:'180px'}) : null;
-  notice.textContent='Henter arrangementer …';showSource();
+  notice.textContent='Henter arrangementer …';
   observer?.observe(section);
   document.addEventListener('visibilitychange',maybeLoad);
   if(!observer)queueMicrotask(maybeLoad);
@@ -338,12 +321,10 @@ function eventFeed(){
 }
 function home(){
   const slot=node('div');slot.id='response';slot.setAttribute('aria-live','polite');slot.setAttribute('aria-atomic','false');
-  const sections=[hero(),slot];
-  if(libraryId==='karmoy')sections.push(eventFeed());
-  sections.push(topicSection(),helpBox());main.replaceChildren(...sections);
+  main.replaceChildren(hero(),slot,eventFeed(),topicSection(),helpBox());
   document.getElementById('home-nav').setAttribute('aria-current','page');
   document.title='BibliotekHjelp – '+libraryName();
-  if(location.hash==='#tema' || (libraryId==='karmoy' && location.hash==='#arrangementer')){
+  if(location.hash==='#tema' || location.hash==='#arrangementer'){
     requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView());
   }
 }
@@ -411,7 +392,7 @@ function voting(gid){
     try{
       await request(apiPath+'/feedback',{guideId:gid||undefined,outcome});
       state.votes.add(key);controls.replaceChildren();status.replaceChildren(text('p','Takk! Vurderingen er registrert.','confirmation'));
-      if(outcome==='no')status.append(action('Fortell hva som manglet',()=>showFeedback(gid),'textbutton'),external('Kontakt biblioteket',state.library?.contactUrl,'secondary')||'');
+      if(outcome==='no')status.append(action('Fortell hva som manglet',()=>showFeedback(gid),'textbutton'),action('Avdelinger og kontakt',showAbout));
     }catch(e){controls.querySelectorAll('button').forEach(b=>b.disabled=false);delayedStatus(status,e.message);}
   }
   if(state.votes.has(key))status.append(text('p','Du har vurdert denne veiledningen.','confirmation'));
@@ -423,12 +404,12 @@ function guidePage(){
   if(!g){showError('Veiledningen kan ha blitt avpublisert. Finn en annen veiledning eller kontakt biblioteket.','Veiledningen er ikke tilgjengelig');return;}
   const cat=categoryOf(g.category);
   const side=node('aside','guide-side',icon('source'),text('h2','Om veiledningen'),text('p',libraryName()));
-  const source=external(g.sourceTitle || 'Åpne kilden',g.sourceUrl);
+  const source=isProgramUrl(g.sourceUrl)?null:external(g.sourceTitle || 'Åpne kilden',g.sourceUrl);
   if(source)side.append(node('p','','Kilde: ',source));
   side.append(text('p',g.reviewed?'Kvalitetssikret av biblioteket.':'Pilotinnhold. Denne veiledningen er ennå ikke kvalitetssikret av biblioteket.'));
   const report=action('Meld fra om en feil',()=>showFeedback(g.id),'textbutton');side.append(report);
   const content=node('div','',text('p',g.answer,'guide-body'));
-  if(libraryId==='karmoy' && isProgramUrl(g.sourceUrl))content.append(programLink());
+  if(programGuide(g))content.append(programLink());
   const steps=stepPanel(g);if(steps)content.append(steps);
   const inSteps=new Set((g.steps||[]).map(s=>s.mediaId).filter(Boolean));
   const extra=(g.media||[]).filter(m=>!inSteps.has(m.id)).map(mediaFigure).filter(Boolean);
@@ -459,7 +440,7 @@ async function ask(question,followup=state.followup){
     const box=node('section','answer',node('div','answer-head',icon('chat'),text('h2','Svar fra BibliotekHjelp')),text('p',value,'repeat-question'),text('div',data.answer,'answer-text'));
     box.tabIndex=-1;box.querySelector('.answer-text').lang=data.language || 'nb';
     const relevant=(data.guides||[]).map(item=>state.guides.find(g=>g.id===item.id)).filter(Boolean);
-    if(libraryId==='karmoy' && (relevant.some(g=>isProgramUrl(g.sourceUrl)) || (data.sources||[]).some(s=>isProgramUrl(s.url)))){
+    if(relevant.some(programGuide) || (data.sources||[]).some(s=>isProgramUrl(s.url))){
       box.append(programLink());
     }
     if (relevant.length){
@@ -469,7 +450,7 @@ async function ask(question,followup=state.followup){
       const fig=mediaFigure(firstMedia);if(fig)box.append(fig);
       if(relevant.some(g=>!g.reviewed)){const note=text('p','Pilotinnholdet er ennå ikke kvalitetssikret av biblioteket.','guide-meta');note.lang='nb';box.append(note);}
     }
-    const sources=(data.sources||[]).map(s=>external(s.title||'Kilde',s.url)).filter(Boolean);
+    const sources=(data.sources||[]).filter(s=>!isProgramUrl(s.url)).map(s=>external(s.title||'Kilde',s.url)).filter(Boolean);
     if(sources.length){box.append(node('div','source-list',text('strong',sources.length===1?'Kilde':'Kilder'),...sources));}
     if(data.followup||data.choices?.length){
       state.followup=true;
@@ -479,7 +460,7 @@ async function ask(question,followup=state.followup){
       if(!data.choices?.length)box.append(action('Svar på oppfølgingsspørsmålet',()=>{input.value='';input.focus();},'secondary'));
     }
     if(data.mode==='staff'){
-      const contact=external('Kontakt biblioteket',state.library?.contactUrl,'secondary');if(contact)box.append(contact);
+      box.append(action('Avdelinger og kontakt',showAbout));
     }
     if(data.mode!=='clarify')box.append(voting(relevant[0]?.id));
     box.append(action('Still et nytt spørsmål',()=>{state.followup=false;state.lastQuestion='';input.value='';input.focus();},'textbutton'));
@@ -498,31 +479,25 @@ function showDialog(title,...children){
   dialogBody.replaceChildren(node('div','dialog-inner',node('div','dialog-head',heading,close),...children));
   dialog.showModal();
 }
-function showLibraries(){
-  if(!state.libraries.length){showDialog('Velg bibliotek',text('p','Vi kunne ikke hente listen over bibliotek.'),action('Prøv igjen',()=>location.reload()));return;}
-  const list=node('div','dialog-options');
-  for (const lib of state.libraries){
-    const b=action(lib.name,()=>{remember('library',lib.id);if(lib.id===libraryId){dialog.close();return;}location.assign('/l/'+encodeURIComponent(lib.id));},'option','pin');
-    b.setAttribute('aria-pressed',String(lib.id===libraryId));
-    if(lib.id===libraryId)b.append(icon('tick','icon tick'));
-    list.append(b);
-  }
-  showDialog('Velg bibliotek',list,state.library? action('Åpningstider og kontakt for '+libraryName(),showAbout,'textbutton'):null);
-}
 function showAbout(){
-  if(!state.library){showLibraries();return;}
-  const l=state.library,details=node('div','');
-  if(l.hours)details.append(text('p',l.hours,'rich'));
-  if(l.phone)details.append(text('p','Telefon '+l.phone));
-  const links=[external('Se åpningstider',l.hoursUrl),external('Kontakt biblioteket',l.contactUrl),external('Bibliotekets nettsted',l.website)].filter(Boolean);
-  details.append(node('div','links',...links));
-  if(!links.length&&!l.hours)details.append(text('p','Spør i skranken for oppdaterte åpningstider og lokale tjenester.'));
-  details.append(text('p','Pilotinnhold er basert på oppgitte kilder. Hver veiledning viser om biblioteket har kvalitetssikret den.','notice'));
-  details.append(node('div','links',link('Før implementering','/for-implementering')));
-  showDialog(l.name,details);
+  const branches=node('ul','branch-list');
+  for(const branch of programBranches){
+    const events=link('Se arrangementer',libraryPath+'?filial='+branch.id+'#arrangementer');
+    events.setAttribute('aria-label','Se arrangementer ved '+branch.name+' bibliotek');
+    events.addEventListener('click',()=>dialog.close());
+    branches.append(node('li','',node('span','branch-name',icon('pin'),branch.name,branch.id==='kopervik'?text('small','Hovedbiblioteket'):null),events));
+  }
+  const library=state.library || {};
+  const phone=library.phone;
+  const contact=typeof phone==='string' && /^\+?[0-9 ().-]+$/.test(phone)
+    ? link('Ring hovedbiblioteket på '+phone,'tel:'+phone.replace(/[ ().-]/g,'')) : null;
+  const hours=external('Åpningstider for avdelingene',library.hoursUrl);
+  const hoursText=library.hours && (hours || library.hours!=='Velg avdeling hos Karmøy folkebibliotek for å se når den er betjent.') ? text('p',library.hours) : null;
+  const municipality=external('Mer informasjon fra kommunen',library.contactUrl);
+  showDialog('Karmøy folkebibliotek',text('h3','Våre avdelinger'),branches,hoursText,node('div','links',hours,contact,municipality));
 }
 function showFeedback(guideId){
-  if(!state.library){showDialog('Gi tilbakemelding',text('p','Åpne et bibliotek for å sende en tilbakemelding.'));return;}
+  if(!state.library){showDialog('Gi tilbakemelding',text('p','Vi fikk ikke hentet biblioteksinformasjonen. Last inn siden på nytt og prøv igjen.'));return;}
   const form=node('form');
   const type=node('select');for(const label of ['Forslag til forbedring','Feil i en veiledning','Jeg savner en veiledning','Annet'])type.append(text('option',label));
   if(guideId)type.value='Feil i en veiledning';
@@ -543,31 +518,19 @@ function showFeedback(guideId){
 }
 document.addEventListener('click',e=>{
   const btn=e.target.closest('[data-action]');if(!btn)return;
-  if(btn.dataset.action==='libraries')showLibraries();
-  else if(btn.dataset.action==='about')showAbout();
+  if(btn.dataset.action==='about')showAbout();
   else if(btn.dataset.action==='feedback')showFeedback(routeKind==='g'?routeId:null);
 });
 dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close();});
 async function start(){
-  const listPromise=request('/api/libraries').then(d=>state.libraries=Array.isArray(d.libraries)?d.libraries:[]).catch(()=>{});
+  if(route[0]==='l' && !localRoute){location.replace(libraryPath);return;}
   try{
     const d=await request(apiPath);
     if(!d.library)throw Error('Biblioteket ble ikke funnet.');
     state.library=d.library;state.categories=(d.categories||[]).slice().sort((a,b)=>(a.position??999)-(b.position??999));state.guides=d.guides||[];state.media=d.media||[];
-    remember('library',libraryId);
-    document.getElementById('current-library').textContent=libraryName();
-    document.querySelector('.library-button').setAttribute('aria-label','Velg bibliotek. Valgt: '+libraryName());
-    document.getElementById('brand').href=homeURL();document.getElementById('home-nav').href=homeURL();
-    document.getElementById('topics-nav').href=homeURL()+'#tema';
-    if(libraryId==='karmoy'){
-      const eventsNav=link('Arrangementer',homeURL()+'#arrangementer');
-      document.getElementById('topics-nav').after(eventsNav);
-    }
     if(routeKind==='c')categoryPage();else if(routeKind==='g')guidePage();else home();
   }catch(err){
-    if(route.length===0)remember('library','karmoy');
     showError(err.message);
   }
-  await listPromise;
 }
 start();

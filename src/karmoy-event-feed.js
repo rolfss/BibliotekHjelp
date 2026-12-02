@@ -2,7 +2,7 @@
 // A slow refresh cannot overwrite the output of a later lease holder.
 import { branches, isUpcoming, loadCalendar, sourceUrl } from './karmoy-events.js';
 
-const KEY = 'feeds/karmoy/calendar-v2.json';
+const KEY = 'feeds/karmoy/calendar-v3.json';
 const MINUTE = 60_000;
 const FRESH = 5 * MINUTE;
 const MAX_AGE = 24 * 60 * MINUTE;
@@ -57,7 +57,7 @@ function response(method, record, now) {
   };
   if (!data) headers['Retry-After'] = String(Math.max(1, Math.ceil(((record?.retryAt || record?.leaseUntil || now + BACKOFF) - now) / 1000)));
   const body = data || {
-    error: 'Vi får ikke hentet arrangementene akkurat nå. Prøv igjen litt senere eller åpne bibliotekets kalender.',
+    error: 'Vi får ikke hentet arrangementene akkurat nå. Prøv igjen litt senere.',
     sourceUrl, branches
   };
   return new Response(method === 'HEAD' ? null : JSON.stringify(body), { status: data ? 200 : 503, headers });

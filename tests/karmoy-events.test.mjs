@@ -10,14 +10,15 @@ const fixture = {
   occurrences:[{_key:'5d1e87a9-0dee-4232-b19b-05f8b945cf52',
     eventSchedule:{startsAt:'2026-12-03T10:00:00Z',endsAt:'2026-12-03T11:30:00Z'}}]
 };
-test('official occurrences retain dated organizer URLs, venue overrides and inherited or explicit status',()=>{
+test('official occurrences retain permanent detail URLs, venue overrides and inherited or explicit status',()=>{
   const first=fixture.occurrences[0];
   const events=flattenCalendar([{...fixture,eventStatus:'cancelled',
     eventSchedule:first.eventSchedule,occurrences:[first,{...first,_key:'1034dd0a-other',
       eventStatus:'available',title:{nb:'Leireverksted'},location:'Åkrehamn',
       eventSchedule:{startsAt:'2026-12-04T13:00:00Z'}}]}],day);
   assert.equal(events.length,2);
-  assert.equal(events[0].url,sourceUrl+'/hva-leser-du-na-skudenes-03-des_5d1e87a9');
+  assert.equal(events[0].url,'/l/karmoy/arrangement/'+first._key);
+  assert.equal(sourceUrl,'/l/karmoy#arrangementer');
   assert.equal(events[0].status,'cancelled');
   assert.deepEqual([events[1].title,events[1].branch,events[1].status],['Leireverksted','akrehamn','available']);
   assert.equal(flattenCalendar([{...fixture,repeated:false}],day).length,0);

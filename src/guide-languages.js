@@ -132,10 +132,6 @@ export const translations = {
     "en": "The main library is in Kopervik. Karmøy also has branches in Norheim, Åkrehamn and Skudeneshavn.",
     "pl": "Biblioteka główna znajduje się w Kopervik. Pozostałe filie w gminie Karmøy to Norheim, Åkrehamn i Skudeneshavn."
   },
-  "I programmet til Karmøy folkebibliotek kan du åpne hvert arrangement og se dato, klokkeslett og sted.": {
-    "en": "Open an event in the Karmøy public library programme to see its date, time and location.",
-    "pl": "Otwórz wydarzenie w programie bibliotek Karmøy, aby sprawdzić datę, godzinę i miejsce."
-  },
   "Karmøy folkebibliotek tilbyr utskrift, kopiering og skanning. Spør avdelingen om pris eller om du kan sende dokumentet fra din egen enhet.": {
     "en": "Karmøy public library offers printing, copying and scanning. Ask the branch about prices or printing from your own device.",
     "pl": "W bibliotekach Karmøy możesz drukować, kopiować i skanować. O ceny i możliwość druku z własnego urządzenia zapytaj w wybranej filii."
@@ -148,8 +144,12 @@ export const translations = {
     "en": "Get a national library card at bibliotekkortet.no using ID-porten, or ask a public library. Activate the card with the library you want to use before borrowing there for the first time.",
     "pl": "Ogólnokrajową kartę biblioteczną możesz uzyskać na bibliotekkortet.no przez ID-porten lub w bibliotece publicznej. Przed pierwszym wypożyczeniem aktywuj kartę w wybranej bibliotece."
   },
-  "Karmøy samarbeider med Haugesund, Tysvær og Vindafjord om fjernlån. Du kan bestille bøker fra disse bibliotekene og levere dem på ditt lokale bibliotek.": {
-    "en": "Karmøy, Haugesund, Tysvær and Vindafjord cooperate on interlibrary loans. You can request books from these libraries and return them to your local library.",
-    "pl": "Biblioteki w Karmøy, Haugesund, Tysvær i Vindafjord współpracują przy wypożyczeniach międzybibliotecznych. Możesz zamówić z nich książkę i zwrócić ją w swojej lokalnej bibliotece."
+  "Velg «Arrangementer» i BibliotekHjelp. Filtrer på avdeling og åpne et arrangement for å se tid, sted og eventuell påmelding.": {
+    "en": "Select “Arrangementer” in BibliotekHjelp. Filter by branch and open an event for its time, location and any registration details.",
+    "pl": "Wybierz „Arrangementer” w BibliotekHjelp. Wybierz filię i otwórz wydarzenie, aby sprawdzić godzinę, miejsce oraz informacje o zapisach."
+  },
+  "Gjennom fjernlån kan du bestille bøker fra samarbeidende bibliotek og levere dem på ditt lokale bibliotek i Karmøy.": {
+    "en": "You can request books from partner libraries through interlibrary loan and return them to your local library in Karmøy.",
+    "pl": "W ramach wypożyczeń międzybibliotecznych możesz zamówić książki z bibliotek partnerskich i oddać je w swojej lokalnej bibliotece w Karmøy."
   }
 };

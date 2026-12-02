@@ -1,6 +1,47 @@
 import seed from './seed.json' with { type: 'json' };
 import { assertSameOrigin, rateLimit, requireAdmin, requireOwner } from './auth.js';
 
+export const publicLibraryId = 'karmoy';
+const publicSeed = seed.libraries.find(library=>library.id===publicLibraryId);
+const calendarGuide = publicSeed.guides.find(guide=>guide.id==='arrangementer');
+const loanGuide = publicSeed.guides.find(guide=>guide.id==='fjernlan');
+const oldLoanAnswer = 'Karmøy samarbeider med Haugesund, Tysvær og Vindafjord om fjernlån. Du kan bestille bøker fra disse bibliotekene og levere dem på ditt lokale bibliotek.';
+const oldPartnerKeywords = new Set(['Haugesund','Tysvær','Vindafjord']);
+const oldSite = 'https://bibliotek.karmoy.kommune.no/';
+const oldCalendar = oldSite+'nb/arrangementer';
+const oldCalendarAnswer = 'I programmet til Karmøy folkebibliotek kan du åpne hvert arrangement og se dato, klokkeslett og sted.';
+
+function currentSettings(library) {
+  if (library.id !== publicLibraryId) return library;
+  const result = {...library};
+  if (result.website === oldSite) result.website = publicSeed.website;
+  if (result.hoursUrl === oldSite) result.hoursUrl = publicSeed.hoursUrl;
+  if (result.hours === 'Velg avdeling hos Karmøy folkebibliotek for å se når den er betjent.') result.hours = publicSeed.hours;
+  return result;
+}
+// A pilot already seeded into D1 can contain published content, custom drafts,
+// translations and version history. Upgrade only retired stock values on read.
+function currentGuide(guide,library,origin) {
+  if (library !== publicLibraryId) return guide;
+  if (guide.id===loanGuide.id || guide.sourceUrl===loanGuide.sourceUrl) {
+    if (guide.answer===oldLoanAnswer) guide.answer=loanGuide.answer;
+    if (guide.sourceTitle==='Karmøy kommune – fjernlån mellom bibliotekene på Haugalandet') guide.sourceTitle=loanGuide.sourceTitle;
+    guide.keywords=guide.keywords.filter(word=>!oldPartnerKeywords.has(word));
+  }
+  const isRetiredSource = guide.sourceUrl === oldCalendar || guide.sourceUrl === oldCalendar+'/';
+  if (isRetiredSource || guide.sourceUrl === calendarGuide.sourceUrl) {
+    guide.sourceUrl = origin ? new URL('/l/karmoy#arrangementer',origin).href : calendarGuide.sourceUrl;
+    if (guide.sourceTitle === 'Karmøy folkebibliotek – arrangementskalender') guide.sourceTitle = calendarGuide.sourceTitle;
+  }
+  if (guide.id === calendarGuide.id || isRetiredSource) {
+    if (guide.answer === oldCalendarAnswer) guide.answer = calendarGuide.answer;
+    for (const step of guide.steps) {
+      if (step.text === 'Følg lenken til bibliotekets arrangementskalender under veiledningen.') step.text = calendarGuide.steps[0].text;
+    }
+  }
+  return guide;
+}
+
 const responseHeaders = { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' };
 const json = (data, status = 200) => new Response(JSON.stringify(data), { status, headers: responseHeaders });
 const fail = (status, message) => { throw json({error: message}, status); };
@@ -119,13 +160,13 @@ async function ensureLibrary(env, id) {
 function mediaInfo(library, row) {
   return {id:row.id,name:row.name,mime:row.mime,size:row.size,url:'/api/libraries/' + library + '/media/' + row.id};
 }
-function hydrated(value, index) {
-  const guide = JSON.parse(value);
+function hydrated(value, index, library, origin) {
+  const guide = currentGuide(JSON.parse(value),library,origin);
   guide.media = guide.media.map(item => ({...index.get(item.id),...item}));
   for (const step of guide.steps) if (step.mediaId && index.has(step.mediaId)) step.attachment = index.get(step.mediaId);
   return guide;
 }
-async function libraryData(env, id, admin) {
+async function libraryData(env, id, admin, origin) {
   await ensureLibrary(env,id);
   const queries = [
     stmt(env,'SELECT ' + libColumns + ' FROM bh_library WHERE id=?',id),
@@ -136,25 +177,28 @@ async function libraryData(env, id, admin) {
   const [libRows,catRows,guideRows,mediaRows] = await env.DB.batch(queries);
   const media = mediaRows.results.map(row=>mediaInfo(id,row));
   const index = new Map(media.map(item=>[item.id,item]));
-  const result = {library: libRows.results[0],categories: catRows.results};
+  const result = {library: currentSettings(libRows.results[0]),categories: catRows.results};
   if (admin) {
-    const records = guideRows.results.map(row=>({id:row.id,revision:row.revision,archived:!!row.archived,draft:hydrated(row.draft,index),published:row.published ? hydrated(row.published,index) : null}));
+    const records = guideRows.results.map(row=>({id:row.id,revision:row.revision,archived:!!row.archived,draft:hydrated(row.draft,index,id),published:row.published ? hydrated(row.published,index,id) : null}));
     result.guides = records.filter(row=>!row.archived);
     result.archived = records.filter(row=>row.archived);
     result.media = media;
   } else {
-    result.guides = guideRows.results.map(row=>hydrated(row.published,index));
+    result.guides = guideRows.results.map(row=>hydrated(row.published,index,id,origin));
     const allowed = new Set(result.guides.flatMap(assetIds));
     result.media = media.filter(item=>allowed.has(item.id));
   }
   return result;
 }
-export async function publishedLibrary(env,id) { return libraryData(env,id,false); }
+export async function publishedLibrary(env,id,origin) {
+  if (id !== publicLibraryId) notFound();
+  return libraryData(env,id,false,origin);
+}
 async function libraryList(env) {
   const defaults=seed.libraries.map(lib=>({id:lib.id,...settings(lib)}));
   const rows=await all(env,'SELECT ' + libColumns + ' FROM bh_library');
   const merged=new Map([...defaults,...rows].map(lib=>[lib.id,lib]));
-  return [...merged.values()].sort((a,b)=>a.name.localeCompare(b.name,'nb'));
+  return [...merged.values()].map(currentSettings).sort((a,b)=>a.name.localeCompare(b.name,'nb'));
 }
 function countStmt(env,libraryId,guideId,event) {
   return stmt(env,'INSERT INTO bh_counts(library_id,guide_id,event) VALUES (?,?,?) ON CONFLICT(library_id,day,guide_id,event) DO UPDATE SET total=total+1',libraryId,guideId || '',event);
@@ -427,7 +471,10 @@ export async function dataRoute(request,env,path=new URL(request.url).pathname) 
   if (parts[1]!=='api' || parts[2]!=='libraries') return null;
   const method=request.method;
   if (method!=='GET' && method!=='HEAD') assertSameOrigin(request);
-  if (parts.length===3 && method==='GET') return json({libraries:await libraryList(env)});
+  if (parts.length===3 && (method==='GET' || method==='HEAD')) {
+    const lib=await first(env,'SELECT '+libColumns+' FROM bh_library WHERE id=?',publicLibraryId);
+    return json({libraries:[currentSettings(lib || {id:publicLibraryId,...settings(publicSeed)})]});
+  }
   if (parts.length===3 && method==='POST') {
     const owner=await requireOwner(request,env);
     const body=await bodyJSON(request),id=body.id;
@@ -445,12 +492,26 @@ export async function dataRoute(request,env,path=new URL(request.url).pathname) 
   }
   const [, , ,id,action,target,verb]=parts;
   if (!validId(id) || parts.length>7) notFound();
-  if (parts.length===4 && method==='GET') return json(await publishedLibrary(env,id));
+  if (parts.length===4 && ['GET','HEAD'].includes(method)) return json(await publishedLibrary(env,id,new URL(request.url).origin));
+  if (parts.length===5 && method==='POST' && ['feedback','events'].includes(action)) {
+    if (id !== publicLibraryId) notFound();
+    await ensureLibrary(env,id);
+    return action==='feedback' ? json(await publicFeedback(request,env,id,false),201) : json(await visitorEvent(request,env,id));
+  }
+  if (parts.length===6 && action==='media' && validId(target) && ['GET','HEAD'].includes(method)) {
+    if (id !== publicLibraryId) await requireAdmin(request,env,id);
+    return download(request,env,id,target);
+  }
+  const user = await requireAdmin(request,env,id);
   await ensureLibrary(env,id);
-  if (parts.length===5 && method==='POST' && action==='feedback') return json(await publicFeedback(request,env,id,false),201);
-  if (parts.length===5 && method==='POST' && action==='events') return json(await visitorEvent(request,env,id));
-  if (parts.length===6 && action==='media' && validId(target) && ['GET','HEAD'].includes(method)) return download(request,env,id,target);
-  await requireAdmin(request,env,id);
+  if (parts.length===5 && action==='workspaces' && method==='GET') {
+    return json({libraries:(await libraryList(env)).filter(lib=>user.libraries.includes(lib.id) && (id!==publicLibraryId || lib.id===publicLibraryId))});
+  }
+  if (parts.length===6 && action==='templates' && method==='GET' && validId(target)) {
+    if (target!==publicLibraryId && (id===publicLibraryId || !user.libraries.includes(target))) notFound();
+    const catalogue=await libraryData(env,target,false);
+    return json({guides:catalogue.guides.map(guide=>({id:guide.id,title:guide.title}))});
+  }
   if (parts.length===5 && action==='admin' && method==='GET') return json(await adminHome(env,id));
   if (parts.length===5 && action==='stats' && method==='GET') return json(await stats(env,id));
   if (parts.length===5 && action==='stats.csv' && method==='GET') return exportStats(env,id);
@@ -477,7 +538,11 @@ export async function dataRoute(request,env,path=new URL(request.url).pathname) 
     if (parts.length===7 && method==='POST') {
       if (verb==='publish') return json(await publish(env,id,target,await bodyJSON(request)));
       if (verb==='restore') return json(await restore(env,id,target,await bodyJSON(request)));
-      if (verb==='copy') return json(await copyGuide(env,id,target,await bodyJSON(request)),201);
+      if (verb==='copy') {
+        const body = await bodyJSON(request);
+        if (body.fromLibrary!==publicLibraryId && (id===publicLibraryId || !user.libraries.includes(body.fromLibrary))) notFound();
+        return json(await copyGuide(env,id,target,body),201);
+      }
     }
   }
   notFound();
