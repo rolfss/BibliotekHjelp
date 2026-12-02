@@ -41,7 +41,7 @@ async function expect(r,status=200) {
 }
 test('pilot content seeds once; drafts, access rules, media, publication, restore and copies stay consistent',async()=>{
   const libraries=(await expect(request(''))).libraries;
-  assert.equal(libraries.length,3);
+  assert.deepEqual(libraries.map(library=>library.id).sort(), ['asker','baerum','drammen','karmoy']);
   let publicData=await expect(request('/asker'));
   const category=publicData.categories[0].id;
   const draft={title:'Annonsert veiledning',answer:'Slik går du frem.',category,steps:[],media:[]};

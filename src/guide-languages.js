@@ -127,5 +127,29 @@ export const translations = {
   "Drammen holder utskriften tilbake til du taster inn hentekoden ved skriveren. Koden er gyldig i 24 timer.": {
     "en": "Your print job is held until you enter the collection code at the printer. The code is valid for 24 hours.",
     "pl": "Wydruk zostaje wstrzymany do momentu wpisania kodu odbioru przy drukarce. Kod jest ważny przez 24 godziny."
+  },
+  "Hovedbiblioteket ligger i Kopervik. Du finner også Karmøy folkebibliotek på Norheim, i Åkrehamn og i Skudeneshavn.": {
+    "en": "The main library is in Kopervik. Karmøy also has branches in Norheim, Åkrehamn and Skudeneshavn.",
+    "pl": "Biblioteka główna znajduje się w Kopervik. Pozostałe filie w gminie Karmøy to Norheim, Åkrehamn i Skudeneshavn."
+  },
+  "I programmet til Karmøy folkebibliotek kan du åpne hvert arrangement og se dato, klokkeslett og sted.": {
+    "en": "Open an event in the Karmøy public library programme to see its date, time and location.",
+    "pl": "Otwórz wydarzenie w programie bibliotek Karmøy, aby sprawdzić datę, godzinę i miejsce."
+  },
+  "Karmøy folkebibliotek tilbyr utskrift, kopiering og skanning. Spør avdelingen om pris eller om du kan sende dokumentet fra din egen enhet.": {
+    "en": "Karmøy public library offers printing, copying and scanning. Ask the branch about prices or printing from your own device.",
+    "pl": "W bibliotekach Karmøy możesz drukować, kopiować i skanować. O ceny i możliwość druku z własnego urządzenia zapytaj w wybranej filii."
+  },
+  "Du kan låne en datamaskin og få tilgang til internett hos Karmøy folkebibliotek.": {
+    "en": "You can borrow a computer and access the internet at Karmøy public library.",
+    "pl": "W bibliotece publicznej Karmøy możesz skorzystać z komputera i uzyskać dostęp do internetu."
+  },
+  "Du kan skaffe Bibliotekkortet på bibliotekkortet.no med ID-porten eller be om et kort på et folkebibliotek. Før første lån må kortet aktiveres hos biblioteket du vil bruke.": {
+    "en": "Get a national library card at bibliotekkortet.no using ID-porten, or ask a public library. Activate the card with the library you want to use before borrowing there for the first time.",
+    "pl": "Ogólnokrajową kartę biblioteczną możesz uzyskać na bibliotekkortet.no przez ID-porten lub w bibliotece publicznej. Przed pierwszym wypożyczeniem aktywuj kartę w wybranej bibliotece."
+  },
+  "Karmøy samarbeider med Haugesund, Tysvær og Vindafjord om fjernlån. Du kan bestille bøker fra disse bibliotekene og levere dem på ditt lokale bibliotek.": {
+    "en": "Karmøy, Haugesund, Tysvær and Vindafjord cooperate on interlibrary loans. You can request books from these libraries and return them to your local library.",
+    "pl": "Biblioteki w Karmøy, Haugesund, Tysvær i Vindafjord współpracują przy wypożyczeniach międzybibliotecznych. Możesz zamówić z nich książkę i zwrócić ją w swojej lokalnej bibliotece."
   }
 };

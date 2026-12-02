@@ -1,6 +1,6 @@
 # Publikumsvisningen
 
-En ny besøkende på forsiden får Bærum bibliotek, som har veiledninger om både utskrift og trådløst nett. Bibliotekets navn vises over spørsmålsfeltet og i bibliotekvelgeren. En QR-lenke til et bibliotek, et tema eller en veiledning velger alltid biblioteket i lenken. Valget og språkinnstillinger beholdes i åpen nettleserfane.
+En ny besøkende på forsiden får Karmøy folkebibliotek. Programmet viser kommende arrangementer for alle avdelinger. Ved valg av avdeling kan den filtrerte lenken deles. Bibliotekets navn vises over spørsmålsfeltet og i bibliotekvelgeren. En QR-lenke til et bibliotek, et tema eller en veiledning velger alltid biblioteket i lenken. Valget og språkinnstillinger beholdes i åpen nettleserfane.
 
 Bildet av bøker og leselampe er en lokalt lagret, KI-generert illustrasjon. Det viser ingen bestemt avdeling og lastes uten kontakt med en tredjepart.
 

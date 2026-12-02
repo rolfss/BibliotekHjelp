@@ -4,6 +4,7 @@ import { normalize, rankGuides, guideFacts, deviceType, topicOf, modelTerms, det
 import { translations } from './guide-languages.js';
 
 const officialHosts = new Set([
+  'bibliotek.karmoy.kommune.no','www.karmoy.kommune.no','karmoy.bib.no',
   'asker.bib.no','askerbibliotekene.no','www.askerbibliotekene.no','barum.folkebibl.no',
   'drammensbiblioteket.no','www.drammensbiblioteket.no','bibliotekutvikling.no','www.bibliotekutvikling.no',
   'fylkesbiblioteketabo.no','www.fylkesbiblioteketabo.no','biblio.app','help.biblio.app','www.nb.no','www.bibliotekkortet.no','bibliotekkortet.no'
@@ -73,7 +74,7 @@ async function importPage(raw,env) {
   }catch(err){if(err instanceof Response) throw err;}
   throw invalid('Nettstedet svarte ikke. Prøv igjen eller lim inn den relevante teksten.',422);
 }
-const knownLibraries={asker:/\basker\b/,baerum:/\bbaerum\b|\bbaerumsbibliotek/,drammen:/\bdrammen\b|\bdrammensbibliotek/};
+const knownLibraries={karmoy:/\bkarmoy\b|\bkarmoybibliotek/,asker:/\basker\b/,baerum:/\bbaerum\b|\bbaerumsbibliotek/,drammen:/\bdrammen\b|\bdrammensbibliotek/};
 function sourceLinks(guides) {
   const links=new Map();
   for(const g of guides){

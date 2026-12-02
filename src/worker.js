@@ -3,6 +3,7 @@ import { authRoute } from './auth.js';
 import { dataRoute } from './data.js';
 import { aiRoute } from './assistant.js';
 import { qrResponse } from './qr.js';
+import { eventsRoute } from './karmoy-event-feed.js';
 
 const headers = {
   'X-Content-Type-Options':'nosniff',
@@ -32,6 +33,7 @@ async function dispatch(request,env,ctx) {
   }
   if(path.startsWith('/api/auth/')) return authRoute(request,env,path);
   if(path==='/api/ask' || path==='/api/compose') return aiRoute(request,env,path);
+  if(path==='/api/libraries/karmoy/events' && ['GET','HEAD'].includes(request.method)) return eventsRoute(request,env,ctx);
   if(path==='/api/libraries' || path.startsWith('/api/libraries/')) return dataRoute(request,env,path,ctx);
   if(path.startsWith('/api/')) return failure('Ukjent tjeneste.',404);
   if(!['GET','HEAD'].includes(request.method)) return failure('Denne handlingen er ikke tilgjengelig.',405);

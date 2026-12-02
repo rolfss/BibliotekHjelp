@@ -6,7 +6,7 @@ Selvbetjent hjelp for norske folkebiblioteker. Publikum kan stille et spørsmål
 
 ## Pilotinnhold
 
-Asker, Bærum og Drammen har til sammen 32 veiledninger med offisielle kilder. Innholdet er merket for lokal godkjenning. Hver kommune har egen nettadresse, kunnskapsbase, statistikk og tilgangsliste. Den felles forsiden viser Bærum ved første besøk. Velgeren øverst bytter bibliotek. Bruk bibliotekets egen lenke på lokale oppslag.
+Asker, Bærum, Drammen og Karmøy har til sammen 38 veiledninger med offisielle kilder. Innholdet er merket for lokal godkjenning. Hver kommune har egen nettadresse, kunnskapsbase, statistikk og tilgangsliste. Den felles forsiden viser Karmøy ved første besøk. Velgeren øverst bytter bibliotek. Bruk bibliotekets egen lenke på lokale oppslag.
 
 | Hva vil du dele? | Eksempel |
 | --- | --- |
@@ -16,6 +16,12 @@ Asker, Bærum og Drammen har til sammen 32 veiledninger med offisielle kilder. I
 | En veiledning | `/l/baerum/g/skriv-ut-mobil` |
 
 Bibliotek-, kategori- og veilednings-ID er uavhengige av tittelen. QR-kodene genereres på egen server og tåler senere redigering. Arkivering skjuler en veiledning til den gjenopprettes og publiseres igjen.
+
+## Arrangementer i Karmøy
+
+[Se programmet for alle avdelinger](https://bibliotekhjelp.rolfsselas.chatgpt.site/l/karmoy#arrangementer). Velg Norheim, Kopervik, Åkrehamn eller Skudeneshavn for å vise én avdeling. Valget kan deles som lenke. Hvert treff viser dato, sted og en lenke til bibliotekets egen arrangementsside. Status for avlysninger følger kilden.
+
+Worker-en henter publiserte arrangementer fra samme offentlige CMS som [bibliotekets kalender](https://bibliotek.karmoy.kommune.no/nb/arrangementer). Kilden er avgrenset til Karmøy-nettstedet og leses uten nøkler. Kalenderen hentes ved besøk, med fem minutters mellomlagring. Ved kildefeil kan en merket kopi vises i opptil ett døgn. Etter det vises en lenke til originalprogrammet. Ansatte oppdaterer arrangementene der de allerede publiserer dem.
 
 ## Administrasjon
 

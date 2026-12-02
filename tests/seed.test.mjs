@@ -46,7 +46,7 @@ async function ask(library,question,extra={}) {
 
 test('all pilot guides have stable local routes, attributable sources and an explicit review state',async () => {
   const libraries = (await (await runtime.dispatchFetch(origin+'/api/libraries')).json()).libraries;
-  assert.deepEqual(libraries.map(l=>l.id).sort(),['asker','baerum','drammen']);
+  assert.deepEqual(libraries.map(l=>l.id).sort(),['asker','baerum','drammen','karmoy']);
   for (const initial of seed.libraries) {
     const res = await runtime.dispatchFetch(origin+'/api/libraries/'+initial.id);
     assert.equal(res.status,200);
@@ -86,4 +86,20 @@ test('renewal and printing work in English, and short Norwegian follow-ups keep 
   assert.equal(pc.guides[0]?.id,'skriv-ut-pc',JSON.stringify(pc));
   const follow = await ask('drammen','Fra mobilen',{previous:'Hvordan kan jeg skrive ut?'});
   assert.equal(follow.guides[0]?.id,'skriv-ut-mobil',JSON.stringify(follow));
+});
+
+
+test('Karmøy visitors get their own calendar, branch details and local service guides',async () => {
+  const guide=await ask('karmoy','Hvor finner jeg programmet for arrangementer?');
+  assert.equal(guide.guides[0]?.id,'arrangementer');
+  assert.deepEqual(guide.sources.map(s=>s.url),['https://bibliotek.karmoy.kommune.no/nb/arrangementer']);
+  const locations=await ask('karmoy','Hvilke avdelinger har dere på Karmøy?');
+  assert.match(locations.answer,/Kopervik/);
+  assert.match(locations.answer,/Norheim/);
+  const computer=await ask('karmoy','Can I use a computer?',{language:'en'});
+  assert.match(computer.answer,/computer/);
+  assert.doesNotMatch(computer.answer,/PIN|BK-Gjest/i);
+  const mismatch=await ask('baerum','Hvilke arrangementer har Karmøy?');
+  assert.equal(mismatch.mode,'staff');
+  assert.deepEqual(mismatch.guides,[]);
 });

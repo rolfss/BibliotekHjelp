@@ -1,12 +1,13 @@
 # Kilder til pilotinnholdet
 
-Kildene ble lest 28. november 2026. Alle de 32 veiledningene i startinnholdet er merket for lokal kvalitetssikring. Betjent åpningstid, priser og tilgjengelige tjenester kan endres. Den enkelte veiledningen lenker til sin kilde.
+Kildene for Asker, Bærum og Drammen ble lest 28. november 2026. Karmøys kilder ble kontrollert 2. desember 2026. Alle veiledningene i startinnholdet er merket for lokal kvalitetssikring. Betjent åpningstid, priser og tilgjengelige tjenester kan endres. Den enkelte veiledningen lenker til sin kilde.
 
 | Bibliotek | Grunnlag |
 | --- | --- |
 | Asker | Bibliotekets Bibliofil-sider om [lån](https://asker.bib.no/filarkiv/laaneregler2.txt), [meråpent](https://asker.bib.no/filarkiv/regler_for_meraapent_bibliotek_bibliofil2.html), [katalogen](https://asker.bib.no/cgi-bin/m2) og [åpningstidene](https://asker.bib.no/cgi-bin/m2?mode=kontaktdetaljer). Fylkesbiblioteket beskriver [overgangen til Biblio](https://fylkesbiblioteketabo.no/ny-app-for-digitale-boker/). |
 | Bærum | Bibliotekets sider om [utskrift](https://barum.folkebibl.no/tjenester/e-bibliotek/utskrifter/), [internett og priser](https://barum.folkebibl.no/tjenester/data-og-internett/), [meråpent](https://barum.folkebibl.no/tjenester/merapent-bibliotek/), [lånekort og lån](https://barum.folkebibl.no/tjenester/laneregler/), [selvbetjening](https://barum.folkebibl.no/tjenester/laneregler/selvbetjening-bibliotekets-tjenester-pa-nett/) og [Biblio](https://barum.folkebibl.no/tjenester/digitale-tjenester/biblio/). Kopiering og skanning er beskrevet på side 34–35 i [Bærum biblioteks veiledning](https://bibliotekutvikling.no/content/uploads/sites/24/2026/02/Bestepraksis-des2025-Baerumbibliotek.pdf#page=34). |
 | Drammen | Bibliotekets sider om [utskrift](https://www.drammensbiblioteket.no/utskrift), [lånekort](https://www.drammensbiblioteket.no/nb/-/bli-laner), [fornyelse og reservasjoner](https://www.drammensbiblioteket.no/faq), [Biblio](https://www.drammensbiblioteket.no/e-boker), [meråpent](https://www.drammensbiblioteket.no/nb/-/merapent-bibliotek) og [avdelingene](https://www.drammensbiblioteket.no/librarycontact). |
+| Karmøy | Kommunen oppgir [avdelinger, kontaktopplysninger og digitale tjenester](https://www.karmoy.kommune.no/kk/klar-for-a-lare-noe-nytt/) og beskriver [fjernlånsordningen på Haugalandet](https://www.karmoy.kommune.no/aktuelt-og-nyheter/karmoy-samarbeider-med-nabokommuner-om-boktransport-etter-konkurs.28724.aspx). [Kommunens programoversikt](https://www.karmoy.kommune.no/aktuelt-og-nyheter/haustprogrammet-pa-kulturhusa-og-biblioteket-i-karmoy.29535.aspx) viser til [bibliotekets arrangementskalender](https://bibliotek.karmoy.kommune.no/nb/arrangementer). Nasjonalbiblioteket dokumenterer [registrering og aktivering av Bibliotekkortet](https://bibliotekutvikling.no/bibliotekkortet/). |
 
 ## Gjenbruk av prototypen
 

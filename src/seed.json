@@ -1181,6 +1181,236 @@
           "sourceCheckedAt": "2026-11-28"
         }
       ]
+    },
+    {
+      "id": "karmoy",
+      "name": "Karmøy folkebibliotek",
+      "website": "https://bibliotek.karmoy.kommune.no/",
+      "contactUrl": "https://www.karmoy.kommune.no/kk/klar-for-a-lare-noe-nytt/",
+      "hours": "Velg avdeling hos Karmøy folkebibliotek for å se når den er betjent.",
+      "hoursUrl": "https://bibliotek.karmoy.kommune.no/",
+      "phone": "52 81 16 15",
+      "categories": [
+        {
+          "id": "besok",
+          "title": "Besøk og arrangementer",
+          "description": "Finn riktig avdeling og se hva som skjer på biblioteket.",
+          "position": 0
+        },
+        {
+          "id": "utskrift",
+          "title": "Utskrift og skanning",
+          "description": "Finn hjelp til utskrift, skanning og kopiering.",
+          "position": 1
+        },
+        {
+          "id": "internett",
+          "title": "Internett og PC",
+          "description": "Bruk en datamaskin eller få tilgang til internett.",
+          "position": 2
+        },
+        {
+          "id": "lanekort",
+          "title": "Lånekort og lån",
+          "description": "Finn lånekort og bøker fra andre bibliotek.",
+          "position": 3
+        }
+      ],
+      "guides": [
+        {
+          "id": "avdelinger",
+          "category": "besok",
+          "title": "Hvor finner jeg biblioteket mitt?",
+          "answer": "Hovedbiblioteket ligger i Kopervik. Du finner også Karmøy folkebibliotek på Norheim, i Åkrehamn og i Skudeneshavn.",
+          "steps": [
+            {
+              "title": "Velg avdeling",
+              "text": "Sjekk at du har valgt rett avdeling når du ser etter åpningstider eller et arrangement."
+            },
+            {
+              "title": "Finn veien til Kopervik",
+              "text": "I kommunens oversikt finner du kartlenke til hovedbiblioteket. Ring 52 81 16 15 hvis du trenger hjelp til å finne frem."
+            }
+          ],
+          "media": [],
+          "sourceUrl": "https://www.karmoy.kommune.no/kk/klar-for-a-lare-noe-nytt/",
+          "sourceTitle": "Karmøy kommune – bibliotekenes avdelinger og kontaktinformasjon",
+          "reviewed": false,
+          "keywords": [
+            "avdeling",
+            "hovedbibliotek",
+            "Kopervik",
+            "Norheim",
+            "Åkrehamn",
+            "Skudeneshavn",
+            "adresse",
+            "telefon",
+            "kontakt",
+            "åpningstider",
+            "branch",
+            "contact"
+          ]
+        },
+        {
+          "id": "arrangementer",
+          "category": "besok",
+          "title": "Hvor finner jeg arrangementene?",
+          "answer": "I programmet til Karmøy folkebibliotek kan du åpne hvert arrangement og se dato, klokkeslett og sted.",
+          "steps": [
+            {
+              "title": "Åpne programmet",
+              "text": "Følg lenken til bibliotekets arrangementskalender under veiledningen."
+            },
+            {
+              "title": "Velg et arrangement",
+              "text": "Åpne tittelen du er interessert i. Sjekk hvilken avdeling arrangementet holdes på og om du må melde deg på."
+            }
+          ],
+          "media": [],
+          "sourceUrl": "https://bibliotek.karmoy.kommune.no/nb/arrangementer",
+          "sourceTitle": "Karmøy folkebibliotek – arrangementskalender",
+          "reviewed": false,
+          "keywords": [
+            "arrangement",
+            "program",
+            "hva skjer",
+            "kalender",
+            "aktiviteter",
+            "påmelding",
+            "forfatterbesøk",
+            "lesestund",
+            "event",
+            "events",
+            "programme",
+            "wydarzenia",
+            "kalendarz"
+          ]
+        },
+        {
+          "id": "utskrift-skanning",
+          "category": "utskrift",
+          "title": "Kan jeg skrive ut, kopiere eller skanne?",
+          "answer": "Karmøy folkebibliotek tilbyr utskrift, kopiering og skanning. Spør avdelingen om pris eller om du kan sende dokumentet fra din egen enhet.",
+          "steps": [
+            {
+              "title": "Velg oppgave",
+              "text": "Du kan få et digitalt dokument på papir med utskrift. Bruk kopiering for en ekstra papirkopi eller skanning for en digital kopi."
+            },
+            {
+              "title": "Avklar før besøket",
+              "text": "For priser eller fremgangsmåte ved en bestemt maskin kan du ringe biblioteket på 52 81 16 15."
+            }
+          ],
+          "media": [],
+          "sourceUrl": "https://www.karmoy.kommune.no/kk/klar-for-a-lare-noe-nytt/",
+          "sourceTitle": "Karmøy kommune – digitale tjenester på biblioteket",
+          "reviewed": false,
+          "keywords": [
+            "skrive ut",
+            "utskrift",
+            "skanning",
+            "kopiering",
+            "printer",
+            "kopimaskin",
+            "print",
+            "scan",
+            "ksero",
+            "wydruk"
+          ]
+        },
+        {
+          "id": "pc-og-internett",
+          "category": "internett",
+          "title": "Kan jeg bruke en datamaskin eller få tilgang til internett?",
+          "answer": "Du kan låne en datamaskin og få tilgang til internett hos Karmøy folkebibliotek.",
+          "steps": [
+            {
+              "title": "Velg hvor du vil gå",
+              "text": "Sjekk avdelingens betjente åpningstid dersom du trenger hjelp til å komme i gang."
+            },
+            {
+              "title": "Be om riktig hjelp",
+              "text": "Si om du trenger en datamaskin eller prøver å koble din egen enhet til nettet. Ring biblioteket på 52 81 16 15 hvis du vil avklare dette før besøket."
+            }
+          ],
+          "media": [],
+          "sourceUrl": "https://www.karmoy.kommune.no/kk/klar-for-a-lare-noe-nytt/",
+          "sourceTitle": "Karmøy kommune – datamaskiner og internettilgang",
+          "reviewed": false,
+          "keywords": [
+            "publikums-PC",
+            "datamaskin",
+            "internett",
+            "trådløst nett",
+            "Wi-Fi",
+            "PC",
+            "tilgang",
+            "computer",
+            "internet"
+          ]
+        },
+        {
+          "id": "nasjonalt-lanekort",
+          "category": "lanekort",
+          "title": "Hvordan får jeg nasjonalt lånekort?",
+          "answer": "Du kan skaffe Bibliotekkortet på bibliotekkortet.no med ID-porten eller be om et kort på et folkebibliotek. Før første lån må kortet aktiveres hos biblioteket du vil bruke.",
+          "steps": [
+            {
+              "title": "Opprett kortet",
+              "text": "På bibliotekkortet.no logger du inn med ID-porten og velger hjemmebibliotek. Du kan også oppsøke et folkebibliotek."
+            },
+            {
+              "title": "Avklar aktivering",
+              "text": "Ta kontakt med Karmøy folkebibliotek hvis du er usikker på hvordan du godtar de lokale lånereglene."
+            }
+          ],
+          "media": [],
+          "sourceUrl": "https://bibliotekutvikling.no/bibliotekkortet/",
+          "sourceTitle": "Nasjonalbiblioteket – registrering og aktivering av Bibliotekkortet",
+          "reviewed": false,
+          "keywords": [
+            "lånekort",
+            "Bibliotekkortet",
+            "bli låner",
+            "nasjonalt",
+            "digitalt lånekort",
+            "library card",
+            "karta biblioteczna"
+          ]
+        },
+        {
+          "id": "fjernlan",
+          "category": "lanekort",
+          "title": "Kan jeg låne en bok fra et annet bibliotek?",
+          "answer": "Karmøy samarbeider med Haugesund, Tysvær og Vindafjord om fjernlån. Du kan bestille bøker fra disse bibliotekene og levere dem på ditt lokale bibliotek.",
+          "steps": [
+            {
+              "title": "Finn tittelen",
+              "text": "Ha tittel og forfatter klar når du ber biblioteket om å bestille en bok fra et annet bibliotek."
+            },
+            {
+              "title": "Lever nær deg",
+              "text": "Bøker som tilhører et av bibliotekene i samarbeidet, kan leveres ved det lokale biblioteket."
+            }
+          ],
+          "media": [],
+          "sourceUrl": "https://www.karmoy.kommune.no/aktuelt-og-nyheter/karmoy-samarbeider-med-nabokommuner-om-boktransport-etter-konkurs.28724.aspx",
+          "sourceTitle": "Karmøy kommune – fjernlån mellom bibliotekene på Haugalandet",
+          "reviewed": false,
+          "keywords": [
+            "fjernlån",
+            "bestille bøker",
+            "andre bibliotek",
+            "lånesamarbeid",
+            "levere",
+            "Haugesund",
+            "Tysvær",
+            "Vindafjord",
+            "interlibrary loan",
+            "wypożyczenia międzybiblioteczne"
+          ]
+        }
+      ]
     }
   ]
 }
