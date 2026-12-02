@@ -19,7 +19,7 @@ Bibliotek-, kategori- og veilednings-ID er uavhengige av tittelen. QR-kodene gen
 
 ## Arrangementer i Karmøy
 
-[Se programmet for alle avdelinger](https://bibliotekhjelp.rolfsselas.chatgpt.site/l/karmoy#arrangementer). Velg Norheim, Kopervik, Åkrehamn eller Skudeneshavn for å vise én avdeling. Valget kan deles som lenke. Hvert treff viser dato, sted og en lenke til bibliotekets egen arrangementsside. Status for avlysninger følger kilden.
+[Se programmet for alle avdelinger](https://bibliotekhjelp.rolfsselas.chatgpt.site/l/karmoy#arrangementer). Velg Norheim, Kopervik, Åkrehamn eller Skudeneshavn for å vise én avdeling. Hver dato har en egen delbar side under `/l/karmoy/arrangement/{id}`. Siden viser tidspunkt, sted, bibliotekets omtale og eventuell påmelding. Besøkende kan åpne billettbestilling, e-post eller telefon direkte når arrangøren oppgir det. Avlysninger og utsolgte arrangementer følger kilden. Detaljsiden fungerer også uten JavaScript.
 
 Worker-en henter publiserte arrangementer fra samme offentlige CMS som [bibliotekets kalender](https://bibliotek.karmoy.kommune.no/nb/arrangementer). Kilden er avgrenset til Karmøy-nettstedet og leses uten nøkler. Kalenderen hentes ved besøk, med fem minutters mellomlagring. Ved kildefeil kan en merket kopi vises i opptil ett døgn. Etter det vises en lenke til originalprogrammet. Ansatte oppdaterer arrangementene der de allerede publiserer dem.
 

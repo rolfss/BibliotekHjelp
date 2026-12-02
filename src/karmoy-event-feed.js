@@ -2,7 +2,7 @@
 // A slow refresh cannot overwrite the output of a later lease holder.
 import { branches, isUpcoming, loadCalendar, sourceUrl } from './karmoy-events.js';
 
-const KEY = 'feeds/karmoy/calendar-v1.json';
+const KEY = 'feeds/karmoy/calendar-v2.json';
 const MINUTE = 60_000;
 const FRESH = 5 * MINUTE;
 const MAX_AGE = 24 * 60 * MINUTE;

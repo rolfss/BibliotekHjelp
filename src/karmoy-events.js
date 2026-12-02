@@ -1,4 +1,5 @@
 // Published LibryContent records belonging to Karmøy's official website.
+import { eventInfo } from './karmoy-event-info.js';
 export const sourceUrl = 'https://bibliotek.karmoy.kommune.no/nb/arrangementer';
 const dataset = 'https://v0tvkqmw.apicdn.sanity.io/v2025-02-19/data/query/production';
 const siteId = '8e6455f1-49cd-43ce-9f60-eb8a8d2b743a';
@@ -16,13 +17,19 @@ const maxEvents = 1000;
 const dateOnlyPattern = /^\d{4}-\d{2}-\d{2}$/;
 const documentId = /^[a-z0-9_][a-z0-9._-]{0,127}$/i;
 const upcomingSchedule = 'dateTime(coalesce(eventSchedule.endsAt,eventSchedule.startsAt)) >= dateTime($from)';
-const cardFields = 'eventSchedule{startsAt,endsAt,allDay},eventStatus,title,location,externalLocation,"library":library->{name,slug}';
+const cardFields = 'eventSchedule{startsAt,endsAt,allDay},eventStatus,registration,registrationUrlOrEmailOrPhone,title,location,externalLocation,"library":library->{name,slug}';
 const query = `*[_type == "event" && site._ref == $site && isPublished == true && _id > $after &&
   (${upcomingSchedule} || (repeated == true && count(repeatedEventOccurrences[${upcomingSchedule}]) > 0))]
   | order(_id asc)[0...${pageSize}] {
     _id,repeated,${cardFields},
     "occurrences":repeatedEventOccurrences[${upcomingSchedule}]{_key,${cardFields}}
   }`.replace(/\s+/g, ' ');
+const detailFields = cardFields+',teaser,body';
+const detailQuery = `*[_type == "event" && site._ref == $site && isPublished == true &&
+  (_id == $id || (repeated == true && $id in repeatedEventOccurrences[]._key))][0...2] {
+    _id,repeated,${detailFields},
+    "occurrences":repeatedEventOccurrences[_key == $id]{_key,${detailFields}}
+  }`.replace(/\s+/g,' ');
 
 function clean(value, max) {
   const str = typeof value === 'string' ? value : value?.nb || value?.nn || value?.en;
@@ -76,6 +83,38 @@ function linkFor(title, key, start) {
   const [,month,day] = localDay(start).split('-');
   return sourceUrl+'/'+slug+'-'+day+'-'+monthNames[Number(month)-1]+'_'+suffix;
 }
+export function bookingDestination(raw) {
+  if (typeof raw !== 'string' || raw.length > 2000 || /[\u0000-\u001f\u007f]/.test(raw)) return null;
+  const value = raw.trim();
+  if (/^https:\/\//i.test(value)) {
+    if (/[\s\\]/.test(value) || /%(?:0[ad]|7f)/i.test(value)) return null;
+    try {
+      const url = new URL(value);
+      if (!url.hostname.includes('.') || url.username || url.password ||
+          /^(?:\d+\.){3}\d+$/.test(url.hostname) || /\.(?:local|localhost|internal)\.?$/i.test(url.hostname)) return null;
+      return {kind:'web', href:url.href};
+    } catch { return null; }
+  }
+  const email = value.replace(/^mailto:/i,'');
+  if (email.length <= 254 && /^[\w.+-]+@[\da-z-]+(?:\.[\da-z-]+)*\.[a-z]{2,}$/i.test(email) &&
+      !email.startsWith('.') && !email.includes('..') && !email.includes('.@')) {
+    return {kind:'email', href:'mailto:'+email};
+  }
+  const phone = value.replace(/^tel:/i,'').replace(/[\s().-]/g,'');
+  const number = phone.startsWith('00') ? '+'+phone.slice(2) : /^\d{8}$/.test(phone) ? '+47'+phone : phone;
+  return /^\+[1-9]\d{6,14}$/.test(number) ? {kind:'phone', href:'tel:'+number} : null;
+}
+function registrationInfo(record, occurrence, status) {
+  const type = occurrence.registration ?? record.registration;
+  if (type !== 'registration' && type !== 'ticket') return {registrationRequired:false};
+  const info = {registrationRequired:true, registrationType:type};
+  if (status !== 'available') return info;
+  // A change of registration mode may mean a different organizer or ticket office.
+  const inherits = occurrence.registration == null || occurrence.registration === record.registration;
+  const destination = occurrence.registrationUrlOrEmailOrPhone ?? (inherits ? record.registrationUrlOrEmailOrPhone : null);
+  const booking = bookingDestination(destination);
+  return booking ? {...info, booking} : info;
+}
 function asEvent(record, occurrence, key) {
   const title = clean(occurrence.title,250) || clean(record.title,250);
   const schedule = occurrence.eventSchedule;
@@ -89,6 +128,7 @@ function asEvent(record, occurrence, key) {
   const status = /cancel/i.test(rawStatus || '') ? 'cancelled' : /sold.?out|fully.?booked/i.test(rawStatus || '') ? 'soldOut' : 'available';
   return {id:key,title,start,...(end && end>=start ? {end}:{}),dateOnly:dayOnly,status,
     ...locationInfo(record,occurrence),
+    ...registrationInfo(record,occurrence,status),
     url:linkFor(title,key,start)};
 }
 export function flattenCalendar(records, now) {
@@ -129,6 +169,31 @@ async function readPage(response) {
   if (!Array.isArray(data.result) || data.result.length>pageSize || data.result.some(row=>!documentId.test(row?._id || ''))) throw Error('Uventet format fra programkilden.');
   return data.result;
 }
+async function queryRecords(fetcher, expression, parameters) {
+  const url = new URL(dataset);
+  url.searchParams.set('query',expression);
+  url.searchParams.set('perspective','published');
+  for (const [name,value] of Object.entries({site:siteId,...parameters})) {
+    url.searchParams.set('$'+name,JSON.stringify(value));
+  }
+  return readPage(await fetcher(url.href,{headers:{Accept:'application/json'},redirect:'manual'}));
+}
+export async function loadEventDetail(fetcher,eventId) {
+  if (!documentId.test(eventId || '')) return null;
+  const records = await queryRecords(fetcher,detailQuery,{id:eventId});
+  // Occurrence keys are unique within a series. With an ambiguous cross-series
+  // key, we cannot safely choose a date or a ticket destination.
+  if (!records.length) return null;
+  if (records.length !== 1) throw Error('Flere forekomster har samme identifikator.');
+  const record = records[0];
+  const occurrence = record._id === eventId ? record :
+    record.repeated === true && record.occurrences?.find(item => item?._key === eventId);
+  if (!occurrence) return null;
+  const event = asEvent(record,occurrence,eventId);
+  if (!event) throw Error('Arrangementet mangler tittel eller gyldig tidspunkt.');
+  const registrationOpen = (occurrence.registration ?? record.registration) === 'open';
+  return {...event, registrationOpen, ...eventInfo(record,occurrence)};
+}
 export async function loadCalendar(fetcher,now) {
   // Use a common cutoff per day so the public CDN can reuse the query. Exact
   // filtering takes place locally and keeps ongoing all-day events in Oslo.
@@ -136,11 +201,7 @@ export async function loadCalendar(fetcher,now) {
   const records = [];
   let after='',hasMore=false;
   for (let page=0;page<maxPages;page++) {
-    const url = new URL(dataset);
-    Object.entries({query,perspective:'published','$site':JSON.stringify(siteId),'$from':JSON.stringify(since),'$after':JSON.stringify(after)})
-      .forEach(([name,value])=>url.searchParams.set(name,value));
-    const response = await fetcher(url.href,{headers:{Accept:'application/json'},redirect:'manual'});
-    const rows = await readPage(response);
+    const rows = await queryRecords(fetcher,query,{from:since,after});
     records.push(...rows);
     if (rows.length<pageSize) break;
     const last = rows.at(-1)._id;

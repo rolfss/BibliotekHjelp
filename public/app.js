@@ -162,17 +162,42 @@ function eventDate(value,dateOnly=false){
   return Number.isFinite(date.getTime()) ? date : null;
 }
 function isProgramUrl(url){
-  return typeof url==='string' && url.replace(/\/$/,'')===programUrl;
+  return typeof url==='string' && url.split(/[?#]/,1)[0].replace(/\/$/,'')===programUrl;
 }
 function programLink(){
   return link('Se kommende arrangementer',libraryPath+'#arrangementer','primary event-program');
 }
-function eventCard(event,branchNames,sourceUrl){
+function calendarWebLink(label,href,cls=''){
+  let url;
+  try{url=new URL(href);}catch{return null;}
+  if(!['http:','https:'].includes(url.protocol) || url.username || url.password)return null;
+  const a=link(label,url.href,cls);
+  if(url.origin!==location.origin){
+    a.target='_blank';
+    a.rel='noopener noreferrer';
+  }
+  return a;
+}
+function registrationLink(event){
+  const booking=event.booking;
+  if(!booking || typeof booking.href!=='string')return null;
+  const href=booking.href.trim();
+  if(booking.kind==='web'){
+    const label=event.registrationType==='ticket'?'Hent billetter':'Til påmelding';
+    return calendarWebLink(label,href,'event-booking');
+  }
+  if(booking.kind==='email' && /^mailto:[^\s@,;?&#]+@[^\s@,;?&#]+$/i.test(href)){
+    return link('Meld deg på via e-post',href,'event-booking');
+  }
+  if(booking.kind==='phone' && /^tel:\+?[0-9(). -]+$/i.test(href)){
+    return link('Ring for påmelding',href,'event-booking');
+  }
+  return null;
+}
+function eventCard(event,branchNames,stale){
   const dayOnly=event.dateOnly===true || /^\d{4}-\d{2}-\d{2}$/.test(event.start);
   const start=eventDate(event.start,dayOnly);
-  if(!start || !event.title)return null;
-  const details=isProgramUrl(event.url)?null:external(event.title,event.url,'event-link');
-  const eventLink=details || external(event.title,sourceUrl,'event-link') || link(event.title,programUrl,'event-link');
+  if(!start || !event.title || !event.id)return null;
   const end=eventDate(event.end,dayOnly);
   const fullDate={day:'numeric',month:'long',year:'numeric'};
   const startText=formatEventDate(start,fullDate);
@@ -194,10 +219,18 @@ function eventCard(event,branchNames,sourceUrl){
   if(timing.length)calendar.append(' · '+timing.join(' '));
   const venue=event.venue || branchNames.get(event.branch);
   const status=event.status==='cancelled'?'Avlyst':event.status==='soldOut'?'Utsolgt':'';
-  return node('li','event-card',node('div','event-top',badge,calendar),status?text('span',status,'event-status'):null,node('h3','',eventLink),
-    details?null:text('p','Åpne bibliotekets program','event-url-hint'),
+  const eventLink=link('Se arrangement',libraryPath+'/arrangement/'+encodeURIComponent(event.id),'event-link');
+  const dateLabel=startText+(dayOnly?'':' kl. '+formatEventDate(start,time));
+  eventLink.setAttribute('aria-label','Se arrangement, '+event.title+', '+dateLabel);
+  const booking=status || stale ? null : registrationLink(event);
+  if(booking)booking.setAttribute('aria-label',booking.textContent+', '+event.title+', '+dateLabel);
+  const registrationHint=!status && !stale && event.registrationRequired && !booking;
+  const hint=event.registrationType==='ticket'?'Se arrangementsdetaljene for billettinformasjon.':'Se arrangementsdetaljene for informasjon om påmelding.';
+  return node('li','event-card',node('div','event-top',badge,calendar),status?text('span',status,'event-status'):null,text('h3',event.title),
     event.summary?text('p',event.summary,'event-summary'):null,
-    venue?node('p','event-place',icon('pin'),venue):null);
+    venue?node('p','event-place',icon('pin'),venue):null,
+    registrationHint?text('p',hint,'event-registration-hint'):null,
+    node('div','event-actions',eventLink,booking));
 }
 function eventFeed(){
   const section=node('section','block event-feed');section.id='arrangementer';section.setAttribute('aria-labelledby','events-heading');
@@ -225,12 +258,12 @@ function eventFeed(){
   const source=node('div','event-source');
   section.append(notice,results,source);
   let feed=null,limit=3,nearby=!('IntersectionObserver' in window),loading=false,attempted=false;
-  const sourceLink=(url)=>external('Hele programmet hos biblioteket',url) || link('Hele programmet hos biblioteket',programUrl);
+  const sourceLink=(url)=>calendarWebLink('Hele programmet hos biblioteket',url) || calendarWebLink('Hele programmet hos biblioteket',programUrl);
   const showSource=()=>source.replaceChildren(sourceLink(feed?.moreUrl || feed?.sourceUrl || programUrl));
   function render(){
     if(!feed)return;
     const matching=feed.events.filter(e=>e && (!select.value || e.branch===select.value || (Array.isArray(e.branchIds)&&e.branchIds.includes(select.value))));
-    const shown=matching.slice(0,limit).map(e=>eventCard(e,branches,feed.sourceUrl));
+    const shown=matching.slice(0,limit).map(e=>eventCard(e,branches,feed.stale));
     const count=matching.length;
     const updated=eventDate(feed.updatedAt);
     const stamp=updated?' '+formatEventDate(updated,{day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'}):'';
@@ -280,7 +313,7 @@ function eventFeed(){
       if(Array.isArray(next.branches) && next.branches.length){
         setBranches(next.branches,new URL(location.href).searchParams.get('filial'));
       }
-      feed={...next,events:next.events.filter(e=>e?.title && eventDate(e.start,e.dateOnly===true))};
+      feed={...next,events:next.events.filter(e=>e?.id && e.title && eventDate(e.start,e.dateOnly===true))};
       render();cleanup();
     }catch{
       if(!section.isConnected)return;
@@ -482,6 +515,7 @@ function showAbout(){
   details.append(node('div','links',...links));
   if(!links.length&&!l.hours)details.append(text('p','Spør i skranken for oppdaterte åpningstider og lokale tjenester.'));
   details.append(text('p','Pilotinnhold er basert på oppgitte kilder. Hver veiledning viser om biblioteket har kvalitetssikret den.','notice'));
+  details.append(node('div','links',link('Før implementering','/for-implementering')));
   showDialog(l.name,details);
 }
 function showFeedback(guideId){

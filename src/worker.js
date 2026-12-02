@@ -4,6 +4,8 @@ import { dataRoute } from './data.js';
 import { aiRoute } from './assistant.js';
 import { qrResponse } from './qr.js';
 import { eventsRoute } from './karmoy-event-feed.js';
+import { eventDetailResponse } from './karmoy-event-detail.js';
+import { renderEventPage } from './karmoy-event-page.js';
 
 const headers = {
   'X-Content-Type-Options':'nosniff',
@@ -34,9 +36,21 @@ async function dispatch(request,env,ctx) {
   if(path.startsWith('/api/auth/')) return authRoute(request,env,path);
   if(path==='/api/ask' || path==='/api/compose') return aiRoute(request,env,path);
   if(path==='/api/libraries/karmoy/events' && ['GET','HEAD'].includes(request.method)) return eventsRoute(request,env,ctx);
+  const eventApi = /^\/api\/libraries\/karmoy\/events\/([^/]+)\/?$/.exec(path);
+  if(eventApi) return eventDetailResponse(request,eventApi[1],env);
   if(path==='/api/libraries' || path.startsWith('/api/libraries/')) return dataRoute(request,env,path,ctx);
   if(path.startsWith('/api/')) return failure('Ukjent tjeneste.',404);
   if(!['GET','HEAD'].includes(request.method)) return failure('Denne handlingen er ikke tilgjengelig.',405);
+  const eventPage = /^\/l\/karmoy\/arrangement\/([^/]+)\/?$/.exec(path);
+  if(eventPage) {
+    const detail = await eventDetailResponse(new Request(request.url,{headers:request.headers}),eventPage[1],env);
+    const data = await detail.json();
+    const pageHeaders = {'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'};
+    if(detail.headers.has('Retry-After')) pageHeaders['Retry-After'] = detail.headers.get('Retry-After');
+    return new Response(request.method === 'HEAD' ? null : renderEventPage({...data,status:detail.status}), {
+      status:detail.status, headers:pageHeaders
+    });
+  }
   if(path==='/qr.svg') return qrResponse(request,env);
   if(path==='/' && url.searchParams.has('bibliotek')) {
     const legacy = url.searchParams.get('bibliotek');
@@ -48,6 +62,7 @@ async function dispatch(request,env,ctx) {
   if(path==='/adminveiledning') return asset(request,'/manual.html');
   if(path==='/brukertest') return asset(request,'/pilot.html');
   if(path==='/personvern') return asset(request,'/privacy.html');
+  if(path==='/for-implementering' || path==='/for-implementering/') return asset(request,'/implementation.html');
   return asset(request,path);
 }
 export default {

@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { flattenCalendar, loadCalendar, isUpcoming, sourceUrl } from '../src/karmoy-events.js';
+import { flattenCalendar, loadCalendar, loadEventDetail, isUpcoming, sourceUrl } from '../src/karmoy-events.js';
 
 const day = new Date('2026-12-02T09:00:00Z');
 const fixture = {
@@ -51,4 +51,25 @@ test('queries only the published Karmøy tenant, paginates by cursor and rejects
   assert.equal(result.events.length,41);assert.equal(result.hasMore,false);
   assert.equal(JSON.parse(calls[1].searchParams.get('$after')),rows[39]._id);
   await assert.rejects(loadCalendar(async()=>Response.json({error:'down'},{status:503}),day));
+});
+
+test('detail lookup pins one published occurrence, even after the event',async()=>{
+  const changed = {...fixture.occurrences[0],title:{nb:'Bokprat i desember'},teaser:{nb:'Treff oss i lesekroken.'}};
+  const fetcher = async raw => {
+    const params = new URL(raw).searchParams;
+    assert.equal(JSON.parse(params.get('$id')),changed._key);
+    assert.match(params.get('query'), /site\._ref == \$site && isPublished == true/);
+    assert.match(params.get('query'), /repeatedEventOccurrences\[_key == \$id\]/);
+    assert.equal(params.has('$from'),false);
+    return Response.json({result:[{...fixture,registration:'open',occurrences:[changed]}]});
+  };
+  const selected = await loadEventDetail(fetcher,changed._key);
+  assert.equal(selected.id,changed._key);
+  assert.equal(selected.title,'Bokprat i desember');
+  assert.equal(selected.summary,'Treff oss i lesekroken.');
+  assert.equal(selected.registrationOpen,true);
+  assert.equal(selected.start,'2026-12-03T10:00:00.000Z');
+  await assert.rejects(loadEventDetail(async()=>Response.json({result:[fixture,fixture]}),changed._key));
+  assert.equal(await loadEventDetail(async()=>{throw Error('unexpected query')},'../bad'),null);
+  assert.equal(await loadEventDetail(async()=>Response.json({result:[]}),changed._key),null);
 });

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123d32">
+  <meta name="description" content="Korte svar om sikkerhet, personvern, drift og anskaffelse før eventuell implementering av BibliotekHjelp.">
+  <title>Før implementering · BibliotekHjelp</title>
+  <link rel="icon" href="/assets/bookmark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/implementation.css">
+</head>
+<body>
+  <a class="skip" href="#main">Hopp til innhold</a>
+  <header class="mast">
+    <div class="wrap mast-inner implementation-mast">
+      <a class="brand" href="/" aria-label="BibliotekHjelp, forsiden">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M15.9 9.5c-3.7-2.6-7.4-3.2-11.1-2.4v16c3.9-.8 7.6-.1 11.1 2.3 3.6-2.4 7.3-3.1 11.2-2.3v-16c-3.7-.8-7.5-.2-11.2 2.4Zm0 0v16" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.4 11.7c1.4 0 2.7.5 4 1.1m7.1.1c1.2-.7 2.6-1.1 4-1.2" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/></svg></span>
+        <span>Bibliotek<span class="brand-light">Hjelp</span></span>
+      </a>
+      <a class="implementation-return" href="/">Til forsiden</a>
+    </div>
+  </header>
+  <main id="main" class="wrap implementation-page" tabindex="-1">
+    <nav class="crumb" aria-label="Brødsmulesti">
+      <a href="/">BibliotekHjelp</a><span aria-hidden="true">/</span><span aria-current="page">Før implementering</span>
+    </nav>
+    <div class="implementation-head">
+      <p class="implementation-eyebrow">For kommunen og biblioteket</p>
+      <h1>Spørsmål og svar før eventuell implementering av applikasjon</h1>
+      <p class="implementation-intro">Dette er en prototype. Før ordinær drift må ansvar, krav og nødvendige tiltak avklares og dokumenteres.</p>
+    </div>
+    <section class="implementation-questions" aria-label="Spørsmål før implementering">
+      <details>
+        <summary><span>Er KI-utviklet kode trygg nok?</span><span class="implementation-marker" aria-hidden="true"></span></summary>
+        <p>KI-utviklet kode må kvalitetssikres som annen kode. Før produksjonsbruk må sikkerhetskritiske deler gjennomgås, tilgangsstyringen testes og eventuelle sårbarheter rettes.</p>
+      </details>
+      <details>
+        <summary><span>Kan appen oppfylle personvernkravene?</span><span class="implementation-marker" aria-hidden="true"></span></summary>
+        <p>Personopplysninger skal begrenses til det nødvendige. Før bruk må behandlingsgrunnlag, dataflyt, lagring, sletting og eventuelle databehandleravtaler avklares, også for underleverandører.</p>
+      </details>
+      <details>
+        <summary><span>Hvem har ansvar for drift og vedlikehold?</span><span class="implementation-marker" aria-hidden="true"></span></summary>
+        <p>Før ordinær drift må support, sikkerhetsoppdateringer, backup og overtakelse avtales. Kommunen bør kunne eksportere eget innhold og videreføre løsningen hos en annen leverandør.</p>
+      </details>
+      <details>
+        <summary><span>Er appen universelt utformet?</span><span class="implementation-marker" aria-hidden="true"></span></summary>
+        <p>Dette må dokumenteres før ordinær bruk. Løsningen må testes mot gjeldende krav, blant annet med tastatur og skjermleser. Kommunen trenger underlag til tilgjengelighetserklæringen.</p>
+      </details>
+      <details>
+        <summary><span>Må appen anskaffes gjennom anbud?</span><span class="implementation-marker" aria-hidden="true"></span></summary>
+        <p>Innkjøpsansvarlig avklarer prosessen ut fra samlet kontraktsverdi og kommunens rutiner. En avgrenset pilot kan vurderes uten plikt til videre kjøp; «pilot» gir ikke automatisk unntak fra regelverket.</p>
+      </details>
+      <details>
+        <summary><span>Kan KI gi feil svar?</span><span class="implementation-marker" aria-hidden="true"></span></summary>
+        <p>Ja. En eventuell chatbot bør avgrenses til godkjente kilder, testes og vise vei til ansatte. Guider og vanlig søk kan brukes uten chatbot.</p>
+      </details>
+      <details>
+        <summary><span>Må vi vedlikeholde enda et system?</span><span class="implementation-marker" aria-hidden="true"></span></summary>
+        <p>Gjenbruk eksisterende innholdskilder der det er mulig. Før innføring må integrasjoner testes, gjenbruksrettigheter avklares og en ansvarlig for innhold og feilretting utpekes.</p>
+      </details>
+      <details>
+        <summary><span>Hvordan vet vi om appen gir nytte?</span><span class="implementation-marker" aria-hidden="true"></span></summary>
+        <p>Prøv ett avgrenset bruksområde. Mål nytte, tidsbruk og samlede kostnader før dere avgjør videre drift. Avtal mål, kostnadsramme og sluttdato på forhånd.</p>
+      </details>
+    </section>
+    <section class="implementation-sources" aria-labelledby="sources-title">
+      <h2 id="sources-title">Offentlige veiledere</h2>
+      <ul>
+        <li><a href="https://www.digdir.no/kunstig-intelligens/bruk-av-generativ-ki/4670">Digdir: KI og kode</a></li>
+        <li><a href="https://www.datatilsynet.no/rettigheter-og-plikter/virksomhetenes-plikter/hvordan-lage-en-databehandleravtale/hvem-kan-vaere-db/">Datatilsynet: databehandlere</a></li>
+        <li><a href="https://www.uutilsynet.no/webdirektivet-wad/eus-webdirektiv-wad/265">Uu-tilsynet: offentlige nettløsninger</a></li>
+        <li><a href="https://www.anskaffelser.no/samfunnshensyn-i-offentlige-anskaffelser/innovasjon/innovative-anskaffelser-under-500-000-kroner">DFØ: små innovative anskaffelser</a></li>
+      </ul>
+    </section>
+    <a class="secondary" href="/">Tilbake til BibliotekHjelp</a>
+  </main>
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span class="foot-brand">BibliotekHjelp</span>
+      <nav aria-label="Lenker nederst på siden">
+        <a href="/personvern">Personvern</a>
+        <a href="/for-implementering" aria-current="page">Før implementering</a>
+        <a href="/admin">For ansatte</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
