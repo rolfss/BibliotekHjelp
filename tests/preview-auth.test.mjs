@@ -39,7 +39,7 @@ test('local mail is opt-in, process-local, and does not trust identity headers',
     const files = await readdir(mailbox);
     assert.equal(files.length,1);
     const file = join(mailbox,files[0]);
-    assert.equal((await stat(file)).mode & 0o077,0);
+    if (process.platform !== 'win32') assert.equal((await stat(file)).mode & 0o077,0);
     const text = await readFile(file,'utf8');
     const url = new URL(text.split('\n').find(line=>line.startsWith(origin)));
     const token = new URLSearchParams(url.hash.slice(1)).get('token');
