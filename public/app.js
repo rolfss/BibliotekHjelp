@@ -105,17 +105,46 @@ function selectField(label,options,key,defaultValue){
   const chosen=preference(key,defaultValue); if(options.some(pair=>pair[0]===chosen))sel.value=chosen;
   sel.addEventListener('change',()=>remember(key,sel.value)); return node('label','',label,sel);
 }
+function clearBtn(input,onClear){
+  const b=text('button','×','clear-btn');
+  b.type='button';b.hidden=true;b.setAttribute('aria-label','Tøm søkefeltet');
+  b.addEventListener('click',()=>{input.value='';b.hidden=true;onClear();input.focus();});
+  return b;
+}
+function quickGuideMatches(query){
+  const q=String(query||'').trim().toLowerCase();
+  if(q.length<2)return [];
+  const terms=q.split(/\s+/).filter(Boolean);
+  return state.guides.filter(g=>{
+    const cat=categoryOf(g.category);
+    const hay=[g.title,g.answer,cat?.title,...(g.steps||[]).map(s=>s.title+' '+s.text)].join(' ').toLowerCase();
+    return terms.every(t=>hay.includes(t));
+  }).slice(0,3);
+}
 function hero(){
   const title=node('h1','', 'Hva trenger du',node('br'),text('em','hjelp med?'));
   const form=node('form','searchbox');form.id='question-form';
   const label=text('label','Spørsmål til BibliotekHjelp','sr');label.htmlFor='question';
-  const input=node('input'); input.type='text';input.name='question';input.id='question';input.required=true;input.minLength=2;input.maxLength=500;input.placeholder='Skriv spørsmålet ditt her …';input.autocomplete='off';input.setAttribute('aria-describedby','question-hint');
+  const input=node('input'); input.type='text';input.name='question';input.id='question';input.required=true;input.minLength=2;input.maxLength=500;input.placeholder='Skriv spørsmålet ditt her … (trykk / for å søke)';input.autocomplete='off';input.setAttribute('aria-describedby','question-hint');
+  const quick=node('div','quick-matches');quick.hidden=true;quick.setAttribute('role','region');quick.setAttribute('aria-label','Hurtigtreff i veiledninger');
+  function renderQuick(){
+    const matches=quickGuideMatches(input.value);
+    if(!matches.length){quick.hidden=true;quick.replaceChildren();return;}
+    quick.hidden=false;
+    quick.replaceChildren(text('span','Hurtigtreff:','quick-label'),...matches.map(g=>{
+      const a=link(g.title,guideURL(g.id),'chip quick-chip');
+      a.append(icon('right','icon'));
+      return a;
+    }));
+  }
+  const clear=clearBtn(input,renderQuick);
   const send=node('button','ask-btn',icon('spark'),'Spør');send.type='submit';send.setAttribute('aria-label','Still spørsmål om '+libraryName());
-  form.append(label,input,send);
+  form.append(label,input,clear,send);
+  input.addEventListener('input',()=>{clear.hidden=!input.value;renderQuick();});
   const hint=text('div','Ikke skriv navn, lånenummer eller andre personopplysninger.','search-hint');hint.id='question-hint';
   const setting=node('details','answer-settings',node('summary','',icon('settings'),'Språk og enhet'),node('div','fields',selectField('Svar på',[['auto','Samme språk som spørsmålet'],['nb','Norsk bokmål'],['nn','Norsk nynorsk'],['en','English'],['pl','Polski']],'language','auto'),selectField('Jeg bruker',[['','Velg ved behov'],['phone','Mobil'],['tablet','Nettbrett'],['computer','Datamaskin']],'device','')));
   const photo=node('div','hero-photo');photo.setAttribute('role','img');photo.setAttribute('aria-label','En rød leselampe over en åpen bok på et bibliotek');
-  form.addEventListener('submit',e=>{e.preventDefault();ask(input.value);});
+  form.addEventListener('submit',e=>{e.preventDefault();quick.hidden=true;quick.replaceChildren();ask(input.value);});
   const examples=node('div','tips');examples.setAttribute('aria-label','Forslag til spørsmål');
   const chosen=[];
   for(const type of ['print','card','apps','key','wifi']){
@@ -126,8 +155,8 @@ function hero(){
     if(g&&!chosen.includes(g.title))chosen.push(g.title);
     if(chosen.length===2)break;
   }
-  for (const q of chosen)examples.append(action(q,()=>{input.value=q;ask(q,false);},'chip'));
-  return node('section','hero',node('div','hero-copy',title,text('p','Spør om lån, apper og praktiske tjenester hos '+libraryName()+'.'),form,hint,examples,setting),photo);
+  for (const q of chosen)examples.append(action(q,()=>{input.value=q;clear.hidden=false;quick.hidden=true;ask(q,false);},'chip'));
+  return node('section','hero',node('div','hero-copy',title,text('p','Spør om lån, apper og praktiske tjenester hos '+libraryName()+'.'),form,quick,hint,examples,setting),photo);
 }
 function topicSection(){
   const section=node('section','block');section.id='tema';section.setAttribute('aria-labelledby','topics-title');
@@ -427,7 +456,9 @@ function guidePage(){
   const source=isProgramUrl(g.sourceUrl)?null:external(g.sourceTitle || 'Åpne kilden',g.sourceUrl);
   if(source)side.append(node('p','','Kilde: ',source));
   side.append(text('p',g.reviewed?'Kvalitetssikret av biblioteket.':'Pilotinnhold. Denne veiledningen er ennå ikke kvalitetssikret av biblioteket.'));
-  const report=action('Meld fra om en feil',()=>showFeedback(g.id),'textbutton');side.append(report);
+  const report=action('Meld fra om en feil',()=>showFeedback(g.id),'textbutton');
+  const printBtn=action('Skriv ut veiledning',()=>window.print(),'textbutton');
+  side.append(report,printBtn);
   const content=node('div','',text('p',g.answer,'guide-body'));
   if(programGuide(g))content.append(programLink());
   const steps=stepPanel(g);if(steps)content.append(steps);
@@ -542,6 +573,11 @@ document.addEventListener('click',e=>{
   else if(btn.dataset.action==='feedback')showFeedback(routeKind==='g'?routeId:null);
 });
 dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close();});
+document.addEventListener('keydown',e=>{
+  if(e.key!=='/'||e.metaKey||e.ctrlKey||e.altKey||dialog.open)return;
+  const t=e.target;if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.tagName==='SELECT'||t.isContentEditable))return;
+  const q=document.getElementById('question');if(q&&!q.disabled){e.preventDefault();q.focus();}
+});
 async function start(){
   if(route[0]==='l' && !localRoute){location.replace(libraryPath);return;}
   try{

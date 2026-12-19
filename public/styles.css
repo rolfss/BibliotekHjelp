@@ -52,3 +52,10 @@
 .event-program{margin-top:1rem}
 
 .branch-list{padding:0;margin:.6rem 0 1rem;list-style:none}.branch-list li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.3rem .8rem;padding:.6rem .05rem;border-bottom:1px solid var(--line)}.branch-name{display:flex;align-items:center;flex-wrap:wrap;gap:.35rem;font-weight:650}.branch-name small{font-size:.8rem;font-weight:400;color:var(--muted)}.branch-list a{display:inline-flex;align-items:center;min-height:2.75rem}.branch-list .icon{height:1rem;width:1rem}
+.clear-btn{border:0;min-width:2.2rem;min-height:2.2rem;border-radius:.45rem;color:var(--muted);font-size:1.25rem;line-height:1;display:grid;place-items:center}
+.clear-btn:hover{color:var(--green);background:#eef2ec}
+.quick-matches{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;margin-top:.65rem;max-width:36rem}
+.quick-matches[hidden]{display:none}
+.quick-label{font-size:.82rem;font-weight:650;color:var(--muted)}
+.quick-chip{text-decoration:none;gap:.28rem}
+.quick-chip .icon{width:.9rem;height:.9rem}
