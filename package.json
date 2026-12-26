@@ -10,7 +10,7 @@
   },
   "devDependencies": {
     "esbuild": "0.28.0",
-    "miniflare": "4.20260515.0"
+    "miniflare": "5.20261217.1"
   },
   "engines": {
     "node": ">=22.18"
